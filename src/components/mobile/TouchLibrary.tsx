@@ -10,34 +10,40 @@ import './touch.css';
 
 type ChartList = { musicList?: { artwork?: string }[] };
 
-// The catalogue backend configured by runtime-config.js (same-origin /ziyou on the web build, the
-// deployed service address inside the Android package).
-function ziyouApiBase(): string {
+// The /ziyou catalogue service configured by runtime-config.js serves chart artwork under /list.
+// The Android package points webSources at the embedded upstream module instead, which has no such
+// endpoint: there the covers already arrive on the chart links, so the lookup is skipped.
+function ziyouServiceBase(): string | null {
     const sources = typeof window === 'undefined' ? undefined : window.__FOLIA_RUNTIME_CONFIG__?.webSources;
     const entry = Array.isArray(sources)
-        ? sources.find(source => typeof source?.module === 'string' && source.module.includes('ziyou'))
+        ? sources.find(source => source.module.includes('ziyou'))
         : undefined;
-    const base = typeof entry?.apiBase === 'string' && entry.apiBase.trim() ? entry.apiBase.trim() : '/ziyou';
-    return base.replace(/\/+$/, '');
+    if (!entry) return '/ziyou';
+    if (entry.module.includes('embedded')) return null;
+    return (entry.apiBase.trim() || '/ziyou').replace(/\/+$/, '');
 }
 
-function Sleeve({ id }: { id: string }) {
-    const [cover,setCover] = useState('');
+function Sleeve({ id, cover }: { id: string; cover?: string }) {
+    const [artwork,setArtwork] = useState('');
     useEffect(() => {
+        if (cover) return;
+        const base = ziyouServiceBase();
+        if (!base) return;
         const controller = new AbortController();
         // Artwork comes from the same public catalogue as the chart.
-        fetch(ziyouApiBase() + '/list?id=' + encodeURIComponent(id), {signal: controller.signal, credentials:'omit'})
+        fetch(base + '/list?id=' + encodeURIComponent(id), {signal: controller.signal, credentials:'omit'})
             .then(response => response.ok ? response.json() as Promise<ChartList | null> : null)
             .then((data) => {
                 const covers = data?.musicList?.filter(song => song.artwork);
                 const row = covers?.[id==='19723756' && covers.length>1 ? 1 : 0];
                 const url = row?.artwork;
-                if (typeof url === 'string' && url.startsWith('https://') && !controller.signal.aborted) setCover(url);
+                if (typeof url === 'string' && url.startsWith('https://') && !controller.signal.aborted) setArtwork(url);
             }).catch(() => undefined);
         return () => controller.abort();
-    }, [id]);
+    }, [cover, id]);
+    const url = cover || artwork;
     return <><span className="fm-record" /><span className="fm-sleeve">
-        {cover ? <img alt="" referrerPolicy="no-referrer" src={cover} /> : <Disc3 />}
+        {url ? <img alt="" referrerPolicy="no-referrer" src={url} /> : <Disc3 />}
     </span></>;
 }
 
@@ -60,7 +66,7 @@ function LibraryPage({ home, mine, showMine, search }: {
             <div className="fm-heading" style={{marginTop:0}}><h2>{t('mobile.charts')}</h2><small>{home.items.find(row=>row.key.startsWith('chart:'))?.subtitle}</small></div>
             <div className="fm-grid">
                 {home.foliaCharts?.map(chart=><button className="fm-card" data-chart={chart.id} key={chart.id} onClick={chart.open}>
-                    <Sleeve id={chart.id} /><strong>{chart.name}</strong><span className="fm-mark"><ArrowUpRight /></span>
+                    <Sleeve id={chart.id} cover={chart.coverUrl} /><strong>{chart.name}</strong><span className="fm-mark"><ArrowUpRight /></span>
                 </button>)}
             </div>
         </>}

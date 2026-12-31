@@ -46,6 +46,7 @@
 | 64+ | `src/i18n/config.ts` |
 | 64+ | `src/library/core/collection/collection.contract.ts` |
 | 64+ | `src/library/core/suite/suite.contract.ts` |
+| 64+ | `src/library/suites/bravais/bravaisLayer.ts` |
 | 64+ | `src/mods/folium/contract.ts` |
 | 64+ | `src/mods/types.ts` |
 | 64+ | `src/services/db.ts` |
@@ -55,6 +56,7 @@
 | 64+ | `src/stores/useAudioSettingsStore.ts` |
 | 64+ | `src/stores/useOnlineProviderAccountStore.ts` |
 | 64+ | `src/types/hifi.ts` |
+| 64+ | `src/utils/colorMix.ts` |
 | 64+ | `src/utils/lyrics/renderHints.ts` |
 | 32+ | `dev/probes/definition.ts` |
 | 32+ | `src/components/app/playback/currentSong.ts` |
@@ -78,7 +80,6 @@
 | 32+ | `src/library/core/directory/directory.contract.ts` |
 | 32+ | `src/library/core/home/homeModel.contract.ts` |
 | 32+ | `src/library/suites/bravais/bravaisConstants.ts` |
-| 32+ | `src/library/suites/bravais/bravaisLayer.ts` |
 | 32+ | `src/mods/folium/api.ts` |
 | 32+ | `src/mods/folium/sources/contract.ts` |
 | 32+ | `src/mods/runtime/status.ts` |
@@ -91,6 +92,7 @@
 | 32+ | `src/stores/storagePrimitives.ts` |
 | 32+ | `src/stores/useCollectionNavigationStore.ts` |
 | 32+ | `src/stores/usePlayerChromeSettingsStore.ts` |
+| 32+ | `src/stores/useSearchNavigationStore.ts` |
 | 32+ | `src/stores/useSettingsModalStore.ts` |
 | 32+ | `src/stores/useThemeSettingsStore.ts` |
 | 32+ | `src/stores/useVisualizerSettingsStore.ts` |
@@ -98,9 +100,10 @@
 | 32+ | `src/types/localLibrary.ts` |
 | 32+ | `src/types/navidrome.ts` |
 | 32+ | `src/types/remoteControl.ts` |
-| 32+ | `src/utils/colorMix.ts` |
+| 32+ | `src/utils/appSurface.ts` |
 | 32+ | `src/utils/coverUrl.ts` |
 | 32+ | `src/utils/fontStacks.ts` |
+| 32+ | `src/utils/keyboardTargets.ts` |
 | 32+ | `src/utils/lyricRenderQuality.ts` |
 | 32+ | `src/utils/lyrics/graphemeTiming.ts` |
 | 32+ | `src/utils/lyrics/lyricSources.ts` |
@@ -368,5 +371,8 @@
 这些边命中了规则，但目标模块在运行时根本不含 UI（不传递依赖 react）。
 依赖方向没问题，是文件住在了 UI 目录（`src/components/`、`src/library/` 的 suites / app）下面。修法是移动文件，不是改依赖。
 
+- D190 `src/components/mobile/TouchLibrary.tsx` → `src/library/suites/bravais/bravaisLayer.ts`
+- D190 `src/components/mobile/TouchLibrary.tsx` → `src/library/suites/bravais/bravaisStageStore.ts`
+- D190 `src/services/foliaPlaylist/txtPlaylist.ts` → `src/components/plus/catalog.ts`
 - D190 `src/stores/usePlaybackStore.ts` → `src/components/app/playback/createCoverUrlResolver.ts`
 

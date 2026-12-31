@@ -4,13 +4,17 @@ import desktopConfig from './vite.config.ts';
 // The phone build ships as a web page and inside the Android WebView, where a service worker
 // would keep serving the previous release after a new APK is installed. Offline caching is a
 // desktop-install feature only, so drop the PWA plugin from this build entirely.
+function flattenPlugins(input: unknown): unknown[] {
+    if (Array.isArray(input)) return input.flatMap(flattenPlugins);
+    return input ? [input] : [];
+}
+
 function withoutServiceWorker(plugins: PluginOption[] | undefined): PluginOption[] {
-    const flat = (plugins ?? []).flat(Infinity) as PluginOption[];
-    return flat.filter(plugin => {
+    return flattenPlugins(plugins).filter(plugin => {
         if (!plugin || typeof plugin !== 'object' || !('name' in plugin)) return true;
-        const name: unknown = plugin.name;
+        const name: unknown = (plugin as { name?: unknown }).name;
         return typeof name !== 'string' || !name.startsWith('vite-plugin-pwa');
-    });
+    }) as PluginOption[];
 }
 
 // Reuse Folia's complete web renderer and add the phone entry and preview.

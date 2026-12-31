@@ -8,15 +8,17 @@ import { useAppViewStore } from '../../stores/useAppViewStore';
 import { MobileTransport, Cover, Meta } from './MobileTransport';
 import './touch.css';
 
+type ChartList = { musicList?: { artwork?: string }[] };
+
 function Sleeve({ id }: { id: string }) {
     const [cover,setCover] = useState('');
     useEffect(() => {
         const controller = new AbortController();
         // Artwork comes from the same public catalogue as the chart.
         fetch('/ziyou/list?id=' + encodeURIComponent(id), {signal: controller.signal, credentials:'omit'})
-            .then(response => response.ok ? response.json() : null)
-            .then(data => {
-                const covers = data?.musicList?.filter((song: {artwork?:string}) => song.artwork);
+            .then(response => response.ok ? response.json() as Promise<ChartList | null> : null)
+            .then((data) => {
+                const covers = data?.musicList?.filter(song => song.artwork);
                 const row = covers?.[id==='19723756' && covers.length>1 ? 1 : 0];
                 const url = row?.artwork;
                 if (typeof url === 'string' && url.startsWith('https://') && !controller.signal.aborted) setCover(url);
@@ -117,11 +119,11 @@ export default function TouchLibrary() {
         <div className="fm-page" aria-hidden={expanded} key={collection?.key || tab}>
             {collection ? <Tracks layer={collection}/> : tab==='search' ?
                 <><header className="fm-head"><h1>{search?.title}</h1></header>
-                <form onSubmit={e=>{e.preventDefault(); if (query.trim()) search?.onSubmit(query.trim());}}>
-                    <Search /><input type="search" aria-label={search?.title} enterKeyHint="search" autoFocus
-                        value={query} onChange={e=>setQuery(e.target.value)} placeholder={search?.placeholder}/>
-                    <button aria-label={search?.submitLabel} disabled={!query.trim()}><ArrowUpRight /></button>
-                </form></> :
+                    <form onSubmit={e=>{e.preventDefault(); if (query.trim()) search?.onSubmit(query.trim());}}>
+                        <Search /><input type="search" aria-label={search?.title} enterKeyHint="search" autoFocus
+                            value={query} onChange={e=>setQuery(e.target.value)} placeholder={search?.placeholder}/>
+                        <button aria-label={search?.submitLabel} disabled={!query.trim()}><ArrowUpRight /></button>
+                    </form></> :
                 <LibraryPage home={home} mine={tab==='mine'} showMine={()=>select('mine')} search={()=>select('search')} />}
         </div>
         <div className="fm-foot">

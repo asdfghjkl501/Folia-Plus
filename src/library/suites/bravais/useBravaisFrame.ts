@@ -121,7 +121,7 @@ export const useBravaisFrame = (refs: BravaisFrameRefs) => {
             const transforms = seamTransforms(frame, { tiltSettled: state.tiltSettled, devicePixelRatio: window.devicePixelRatio });
             const written = writtenRef.current;
             const track = seamTrack.current;
-            const shift = dy ? '0 ' + Math.round(dy) + 'px' : '';
+            const shift = dy ? `0 ${Math.round(dy)}px` : '';
             if (track && track.style.translate !== shift) track.style.translate = shift;
             if (track && (written.trackNode !== track || written.track !== transforms.track)) {
                 track.style.transform = transforms.track;

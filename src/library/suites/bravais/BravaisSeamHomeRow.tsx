@@ -190,16 +190,16 @@ const BravaisSeamHomeRow: React.FC<{
                 </button>
             )}
             {isFoliaMobileSurface && (
-              <button
-                type="button"
-                className="bravais-seam-icon folia-mobile-search"
-                data-bravais-seam-action="mobile-search"
-                title={t('libraryBravaisHome.search')}
-                aria-label={t('libraryBravaisHome.search')}
-                onClick={() => setBravaisSearchOpen(true)}
-              >
-                <Search aria-hidden />
-              </button>
+                <button
+                    type="button"
+                    className="bravais-seam-icon folia-mobile-search"
+                    data-bravais-seam-action="mobile-search"
+                    title={t('libraryBravaisHome.search')}
+                    aria-label={t('libraryBravaisHome.search')}
+                    onClick={() => setBravaisSearchOpen(true)}
+                >
+                    <Search aria-hidden />
+                </button>
             )}
             {isFoliaMobileSurface && <MobileWallLight />}
             {home?.account && (

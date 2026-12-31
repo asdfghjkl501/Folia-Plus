@@ -1058,7 +1058,7 @@ export default function App() {
             console.warn('[CatalogNavigation] Failed to resolve artist:', error);
         }
         setStatusMsg({ type: 'error', text: t('search.catalogUnavailable') });
-    }, [navigateToCollection, setStatusMsg, t]);
+    }, [navigateToCollection, t]);
     const handleSearchResultAlbumOpen = useCallback(async (
         track: UnifiedSong,
         albumName: string,

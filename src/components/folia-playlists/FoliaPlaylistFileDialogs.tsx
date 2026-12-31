@@ -226,7 +226,7 @@ export const FoliaPlaylistImportDialog: React.FC<{
         const controller = new AbortController();
         void readPlaylistFile(file, localSongs, {
             signal: controller.signal,
-            progress: (done,total) => { if (alive) setProgress('正在匹配 '+done+' / '+total+' 首'); },
+            progress: (done,total) => { if (alive) setProgress(`正在匹配 ${done} / ${total} 首`); },
         }).then((result) => {
             if (!alive) return;
             setReading(result);

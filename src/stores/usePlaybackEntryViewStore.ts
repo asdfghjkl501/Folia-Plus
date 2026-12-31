@@ -6,7 +6,7 @@
 // the only thing that opens it is this preference never having been chosen.
 
 import { create } from 'zustand';
-import { getStoredBoolean, getStoredString, setStoredBoolean } from './storagePrimitives';
+import { getStoredBoolean, getStoredString, setStoredBoolean, setStoredString } from './storagePrimitives';
 
 /**
  * Where pressing play lands. `player` is the visualizer page, `lattice` the queue collage, and
@@ -55,7 +55,7 @@ const readEntryView = (): PlaybackEntryView => {
     if (typeof window === 'undefined') return 'lattice';
     // Install the library-first defaults once. Later changes in Settings remain effective.
     if (!getStoredBoolean('plus_library_first_v1', false)) {
-        localStorage.setItem(ENTRY_VIEW_KEY, 'lattice');
+        setStoredString(ENTRY_VIEW_KEY, 'lattice');
         setStoredBoolean('open_player_on_launch', false);
         setStoredBoolean('plus_library_first_v1', true);
         return 'lattice';
@@ -97,7 +97,7 @@ export const usePlaybackEntryViewStore = create<PlaybackEntryViewState>((set, ge
     // prompt: someone who set it in the options should not be asked about it again afterwards.
     setPlaybackEntryView: (view) => {
         if (typeof window !== 'undefined') {
-            localStorage.setItem(ENTRY_VIEW_KEY, view);
+            setStoredString(ENTRY_VIEW_KEY, view);
         }
         setStoredBoolean(ENTRY_VIEW_CHOSEN_KEY, true);
         set({ playbackEntryView: view, hasChosenPlaybackEntryView: true });

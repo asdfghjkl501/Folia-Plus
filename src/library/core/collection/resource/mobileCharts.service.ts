@@ -1,22 +1,14 @@
 import { readOnlineTracksCache, resolveOnlineTracksCacheKey, writeOnlineTracksCache } from './onlineCollectionCache.service';
 import type { SongResult } from '../../../../types';
-import type { LibraryCollectionDescriptor, OnlineGridViewCollectionDescriptor } from '../collection.contract';
+import type { LibraryCollectionDescriptor } from '../collection.contract';
 import type { CollectionResource } from '../../shared/resource.contract';
 import { omni } from '../../../../services/onlineMusic/omni';
 import { isFoliaMobileSurface } from '../../../../utils/appSurface';
 import { getPlaybackSongKey } from '../../../../utils/appPlaybackGuards';
 import { createCollectionResourceState } from './collectionResourceState.service';
+import { mobileChartDescriptors as descriptors } from './mobileChartCatalog';
 
-export const mobileCharts = [
-    { id: '3778678', name: '热歌榜' },
-    { id: '3779629', name: '新歌榜' },
-    { id: '2884035', name: '原创榜' },
-    { id: '19723756', name: '飙升榜' },
-];
-
-const descriptors: OnlineGridViewCollectionDescriptor[] = mobileCharts.map(chart => ({
-    ...chart, type: 'playlist', source: 'online', providerId: 'ziyou',
-}));
+export { mobileCharts } from './mobileChartCatalog';
 
 export function mobileChartOf(collection: LibraryCollectionDescriptor) {
     if (!isFoliaMobileSurface || collection.source !== 'online' || collection.type !== 'playlist') return;
@@ -69,7 +61,7 @@ function refresh(chart: Chart) {
     const entry = entryFor(chart);
     if (entry.pending) return entry.pending;
     let fromCache = false;
-    entry.pending = fetchChart(chart).catch(async error => {
+    entry.pending = fetchChart(chart).catch(async (error: unknown) => {
         if (entry.tracks) throw error;
         const saved = await readOnlineTracksCache(chart);
         if (!saved.tracks.length || saved.snapshotTime <= 0) throw error;
@@ -93,7 +85,7 @@ function refresh(chart: Chart) {
             listeners.forEach(listener => listener());
         }
         if (changed) entry.listeners.forEach(listener => listener());
-    }, error => {
+    }, (error: unknown) => {
         if (entry.tracks) return;
         entry.error = error;
         entry.listeners.forEach(listener => listener());
@@ -130,7 +122,7 @@ export function createMobileChartResource(key: string, chart: Chart): Collection
                 detail: { id: chart.id, name: chart.name, type: 'playlist', trackCount: tracks.length, coverUrl: artwork(tracks[0]) },
             }, state.get().tracks.length ? 'background' : 'urgent');
         } else if (!tracks && entry.error) {
-            state.set({ status: 'error', error: { kind: 'generic', message: String(entry.error), cause: entry.error } }, 'urgent');
+            state.set({ status: 'error', error: { kind: 'generic', message: entry.error instanceof Error ? entry.error.message : 'Failed to load chart', cause: entry.error } }, 'urgent');
         }
     };
     const pause = () => { entry.listeners.delete(publish); };
@@ -148,6 +140,6 @@ export function createMobileChartResource(key: string, chart: Chart): Collection
         },
         reload, resumeSync: reload, canReuse: () => true, pause,
         dispose: () => { pause(); state.clear(); },
-        removeTracks: async () => {}, removeAt: () => false, replaceTrackAt: () => false, replaceAll: async () => false,
+        removeTracks: async () => {}, removeAt: () => false, replaceTrackAt: () => false, replaceAll: () => Promise.resolve(false),
     };
 }

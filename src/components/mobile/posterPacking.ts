@@ -36,7 +36,7 @@ function placements(count: number, columns: 3 | 5 | 6) {
     return posterBands(count, columns).flatMap(band =>
         Array.from({ length: band.count }, (_, index) => {
             const span = index === band.large ? 2 : 1;
-            return 'span ' + span + ' / span ' + (60 / band.columns * span);
+            return `span ${span} / span ${60 / band.columns * span}`;
         }));
 }
 

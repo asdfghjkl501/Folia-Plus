@@ -1,4 +1,4 @@
-import { mobileCharts } from '../../core/collection/resource/mobileCharts.service';
+import { mobileCharts } from '../../core/collection/resource/mobileChartCatalog';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Award, Flame, ListMusic, ListPlus, Search, Sparkles, TrendingUp, type LucideIcon } from 'lucide-react';
@@ -70,10 +70,10 @@ export const BravaisHomeFolia: React.FC<{
             .map(card => ({ ...card, name: '我喜欢', title: '我喜欢', description: t('libraryBravais.trackCount', { count: card.trackCount ?? 0 }),
                 coverUrl: posters.liked, raw: { ...(card.raw as LocalLibraryGroup), name: '我喜欢' } }));
         return folia.cards.map(card =>
-        resolveLibraryHomeSpecial(card, 'local') === 'local-favorites' ? card : {
-            ...card,
-            description: t('libraryBravais.trackCount', { count: card.trackCount ?? 0 }),
-        }
+            resolveLibraryHomeSpecial(card, 'local') === 'local-favorites' ? card : {
+                ...card,
+                description: t('libraryBravais.trackCount', { count: card.trackCount ?? 0 }),
+            }
         );
     }, [folia.cards, posters.liked, t]);
     const { snapshot: { importingPlaylist } } = useLibraryHomeActions(homeActions);

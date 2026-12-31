@@ -22,7 +22,7 @@ function best(rows:Entry[],title:string,artist:string) {
     let winner:Entry|undefined,score=0;
     for(const row of rows){
         const exact=clean(row.title)===clean(title);
-        if (!exact && (clean(row.title.split(/[（(【\[]/)[0])!==clean(title)
+        if (!exact && (clean(row.title.split(/[（(【\u005B]/)[0])!==clean(title)
             || /现场|伴奏|翻唱|混音|改编|巡演|版本|片段|加速|串烧|演唱会|live|remix|cover|dj|ver\.|版|instrumental/i.test(row.title))) continue;
         const singers=row.artist.split(/\s*(?:\/|&|、|,|，|feat\.)\s*/i);
         const same=performer(row.artist)===performer(artist);
@@ -80,7 +80,7 @@ export async function matchText(text:string, name:string, opts: TextImportOption
     const entries=lines.flatMap((line,i)=>{
         const item=matches[i];
         if(!item){if(!duplicates.has(i))skipped.push(line);return []}
-        const key=item.provider+':'+item.song.id;
+        const key=`${item.provider}:${item.song.id}`;
         if(ids.has(key)){duplicates.add(i);return []}
         ids.add(key);titles.push(item.title+' — '+item.artist);
         return [{source:'online',addedAt:Date.now(),song:item.song}];

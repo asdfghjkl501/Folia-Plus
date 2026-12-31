@@ -136,8 +136,8 @@ export const useBravaisHomeChrome = ({
     const submitSearch = useCallback(async (query: string) => {
         const { tab: current, providerId: activeProviderId, props: host } = latest.current;
         const sourceTab = isFoliaMobileSurface && current === 'folia'
-      ? 'ziyou'
-      : isOnlineHomeTab(current) ? activeProviderId : resolveSearchSource(current);
+            ? 'ziyou'
+            : isOnlineHomeTab(current) ? activeProviderId : resolveSearchSource(current);
         const didSearch = await useSearchNavigationStore.getState().submitSearch({
             ...(isFoliaMobileSurface ? { kind: 'song' as const } : {}),
             query,

@@ -751,7 +751,7 @@ const FloatingPlayerControls: React.FC<FloatingPlayerControlsProps> = ({
                             touchAction: isPositioning ? 'none' : undefined,
                             borderRadius: isCompact ? COMPACT_CAPSULE_RADIUS_PX : undefined,
                             // 多出快捷行那一截的高度（grow 从这里往上展开）：手指 44 一格，鼠标 32，加分隔线和间距。
-                        } as React.CSSProperties}
+                        }}
                         className={`backdrop-blur-xl shadow-2xl overflow-hidden relative transition-colors duration-300
                             ${isPositioning ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'}
                             ${isCompact

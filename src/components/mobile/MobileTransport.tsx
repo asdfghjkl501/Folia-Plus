@@ -18,7 +18,7 @@ export function Meta({name,artist}:{name:string;artist:string}) {
 
 function clock(time:number) {
     const value = Math.floor(Math.max(0,time));
-    return Math.floor(value/60)+':'+String(value%60).padStart(2,'0');
+    return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, '0')}`;
 }
 
 function Position({expanded}:{expanded:boolean}) {

@@ -1,5 +1,4 @@
-import { getChartCovers, subscribeChartCovers, refreshMobileCharts } from '../../core/collection/resource/mobileCharts.service';
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { LocalSong } from '../../../types';
 import type { FoliaPlaylistSummary } from '../../../types/foliaPlaylist';
 import { getFoliaPlaylist } from '../../../services/foliaPlaylist/foliaPlaylistService';
@@ -7,22 +6,13 @@ import { getFoliaEntryLocalSongId } from '../../../utils/foliaPlaylistEntries';
 import { getLocalCoverAssetUrl } from '../../../services/localCoverAssetUrl';
 import { isFoliaMobileSurface } from '../../../utils/appSurface';
 import { getLocalCoverUrl } from '../../core/home/localHomeModel';
+import { useMobileChartCovers } from '../../core/collection/resource/useMobileChartCovers';
 
 type Summary = FoliaPlaylistSummary;
 
-function useChartCovers(active: boolean) {
-    const covers = useSyncExternalStore(subscribeChartCovers, getChartCovers, getChartCovers);
-    useEffect(() => {
-        if (isFoliaMobileSurface && active && !document.hidden && !Object.keys(getChartCovers()).length) {
-            void refreshMobileCharts();
-        }
-    }, [active]);
-    return covers;
-}
-
 function useFirstCover(playlist: Summary | undefined, songs: readonly LocalSong[]) {
     const id = playlist?.entryCount ? playlist.id : undefined;
-    const version = id ? id + ':' + playlist?.updatedAt + ':' + playlist?.entryCount : '';
+    const version = id ? `${id}:${playlist?.updatedAt ?? ''}:${playlist?.entryCount ?? ''}` : '';
     const [cover, setCover] = useState<{version:string; url?:string}>();
     useEffect(() => {
         if (!isFoliaMobileSurface || !id) return;
@@ -57,7 +47,7 @@ export function useMobileHomePosters(
         };
     }, [playlists]);
     return {
-        charts: useChartCovers(active),
+        charts: useMobileChartCovers(active),
         liked: useFirstCover(groups.favorite, songs),
         saved: useFirstCover(groups.saved, songs),
         mine: useFirstCover(groups.mine, songs),

@@ -33,8 +33,9 @@ function PhoneVerse({ mode, player, line }: Props & { line: Line }) {
         : player.subtitleContentMode === 'both' ? [line.romanization, line.translation].filter(Boolean).join(' · ') : line.translation;
     const sub = player.hideTranslationSubtitle || player.showSubtitleTranslation === false ? '' : alternate;
     useLayoutEffect(() => {
-        const box = frame.current!;
-        const main = verse.current!;
+        const box = frame.current;
+        const main = verse.current;
+        if (!box || !main) return;
         const fit = () => {
             const w = box.clientWidth;
             const h = box.clientHeight;
@@ -42,7 +43,7 @@ function PhoneVerse({ mode, player, line }: Props & { line: Line }) {
             const wide = w > h;
             const maxWidth = Math.floor(Math.min(w * (wide ? .84 : .88), 1080));
             const maxHeight = Math.max(64, h - (wide ? 178 : Math.min(290, h * .48)));
-            main.style.width = maxWidth + 'px';
+            main.style.width = `${maxWidth}px`;
             const top = Math.round(Math.min(w * (wide ? .059 : .094), h * .13, 68) * lyricsFontScale);
             const comfortable = Math.max(1, Math.min(wide ? 2 : 3, Math.floor(maxHeight / (top * 1.32))));
             const length = Array.from(line.fullText).length;
@@ -54,17 +55,17 @@ function PhoneVerse({ mode, player, line }: Props & { line: Line }) {
             let high = Math.max(16, Math.min(top, Math.max(Math.round(top * .70), Math.floor(fitted))));
             while (low < high) {
                 const size = Math.ceil((low + high) / 2);
-                main.style.fontSize = size + 'px';
+                main.style.fontSize = `${size}px`;
                 if (main.scrollWidth <= maxWidth + 1 && main.offsetHeight <= maxHeight) low = size;
                 else high = size - 1;
             }
-            main.style.fontSize = low + 'px';
-            box.style.setProperty('--verse-half', main.offsetHeight / 2 + 'px');
+            main.style.fontSize = `${low}px`;
+            box.style.setProperty('--verse-half', `${main.offsetHeight / 2}px`);
             const spare = (h - main.offsetHeight) / 2;
             const nextSize = Math.min(23, Math.max(13, Math.round(low * .55)));
-            box.style.setProperty('--verse-small', nextSize + 'px');
+            box.style.setProperty('--verse-small', `${nextSize}px`);
             const gap = Math.max(8, Math.min(24, h * .024));
-            box.style.setProperty('--verse-gap', gap + 'px');
+            box.style.setProperty('--verse-gap', `${gap}px`);
             const caption = translation.current;
             const room = spare - 84 - gap;
             if (caption) {
@@ -72,7 +73,7 @@ function PhoneVerse({ mode, player, line }: Props & { line: Line }) {
                 if (caption.offsetHeight > room) caption.style.display = 'none';
             }
             const captionHeight = caption?.offsetHeight ?? 0;
-            box.style.setProperty('--verse-sub', captionHeight ? captionHeight + gap + 'px' : '0px');
+            box.style.setProperty('--verse-sub', captionHeight ? `${captionHeight + gap}px` : '0px');
             box.dataset.before = String(spare > 78 + gap + nextSize * 2.75);
             box.dataset.after = String(room - captionHeight > nextSize * 2.75 + gap);
         };
@@ -86,13 +87,15 @@ function PhoneVerse({ mode, player, line }: Props & { line: Line }) {
         };
     }, [line, mode, lyricsFontScale, theme, sub, wideText]);
     useLayoutEffect(() => {
-        const nodes = verse.current!.querySelectorAll('span');
+        const target = verse.current;
+        if (!target) return;
+        const nodes = target.querySelectorAll('span');
         const sync = (time: number) => {
             parts.forEach(({ start, end }, i) => {
                 if (start === undefined || end === undefined || end <= start) return;
                 const phase = time < start ? 'next' : time >= end ? 'past' : 'active';
                 if (nodes[i].dataset.phase !== phase) nodes[i].dataset.phase = phase;
-                if (phase === 'active') nodes[i].style.setProperty('--sung', (100 * (time - start) / (end - start)).toFixed(1) + '%');
+                if (phase === 'active') nodes[i].style.setProperty('--sung', `${(100 * (time - start) / (end - start)).toFixed(1)}%`);
             });
         };
         sync(currentTime.get());
@@ -103,8 +106,8 @@ function PhoneVerse({ mode, player, line }: Props & { line: Line }) {
         color: theme.primaryColor, '--verse-accent': theme.accentColor, '--verse-bg': theme.backgroundColor,
     } as React.CSSProperties}>
         <div className="verse-before" dir="auto">{lines[index - 1]?.fullText}</div>
-        <div className="verse-current" key={line.startTime + line.fullText} dir="auto" ref={verse}>
-            {parts.map(({ text }, i) => <span key={i} style={{ animationDelay: Math.min(220, i * 24) + 'ms' }}>{text}</span>)}
+        <div className="verse-current" key={`${line.startTime}${line.fullText}`} dir="auto" ref={verse}>
+            {parts.map(({ text }, i) => <span key={i} style={{ animationDelay: `${Math.min(220, i * 24)}ms` }}>{text}</span>)}
         </div>
         {sub && <div className="verse-alt" dir="auto" ref={translation}>{sub}</div>}
         <div className="verse-after" dir="auto">{lines[index + 1]?.fullText}</div>

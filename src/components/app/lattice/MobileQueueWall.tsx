@@ -48,7 +48,10 @@ export default function MobileQueueWall(props: React.ComponentProps<typeof Poste
 
     useLayoutEffect(() => {
         if (!hero.current) return;
-        const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
+        const observer = new ResizeObserver(([entry]) => {
+            const next = entry.contentRect.width;
+            setWidth(prev => prev === next ? prev : next);
+        });
         observer.observe(hero.current);
         return () => observer.disconnect();
     }, [active?.id]);
@@ -95,7 +98,7 @@ export default function MobileQueueWall(props: React.ComponentProps<typeof Poste
             ? { '--focus-art': 'url(' + JSON.stringify(active.coverUrl) + ')' } as React.CSSProperties : undefined}>
             {landscape && <div className="queue-neighbors">{neighbors.slice(0, mid).map(i => poster(i))}</div>}
             {active && <article className="song-feature" ref={hero} data-song-id={active.id}>
-                <div style={{ width: edge, height: edge, transform: 'scale(' + width / edge + ')' }}>
+                <div style={{ width: edge, height: edge, transform: `scale(${width / edge})` }}>
                     <LatticePoster key={active.id} instanceId={active.id} tile={active}
                         rect={rect} gap={0} pixelScale={width / edge * window.devicePixelRatio} expandedSize={edge}
                         entranceDelay={null} mountsInPlace getExitDelay={noExit} handoff={null}

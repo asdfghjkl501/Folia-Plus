@@ -63,7 +63,9 @@ export function useChartRowHeight(key: string | null) {
         const measure = () => {
             const height = root?.clientHeight || window.innerHeight;
             const width = root?.clientWidth || window.innerWidth;
-            useChartRow.setState({height, landscape: width > height});
+            const current = useChartRow.getState();
+            const next = {height, landscape: width > height};
+            if (current.height !== next.height || current.landscape !== next.landscape) useChartRow.setState(next);
         };
         const observer = root ? new ResizeObserver(measure) : null;
         if (root) observer?.observe(root);

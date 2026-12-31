@@ -2,6 +2,7 @@ import type { LibraryDirectoryVisibilityMode } from '../../core/directory/direct
 import type { BravaisSeamForm, BravaisSeamMenuItem, BravaisSeamNotice } from './bravaisSeamModels';
 import type { LibraryHomeSpecialKind } from '../../core/home/homeSpecialCards';
 import type { LucideIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
 
 // src/library/suites/bravais/bravaisHomeModels.ts
 // B9 首页挂在层描述上的扩展类型（设计稿 §10.5、§5「面板」的目录树）：首页窄缝里的二级切换、工具按钮（搜索、目录、
@@ -30,7 +31,7 @@ export type BravaisHomeEntry = {
     /** 放在特殊集合直达入口（如「我喜欢」）之前。 */
     beforeShortcuts?: boolean;
     /** 宽信息条内直接展示的内容，窄布局继续使用 run。 */
-    inline?: import('react').ReactNode;
+    inline?: ReactNode;
     /** 在此项上方画一条分隔线（宽信息条）。 */
     dividerBefore?: boolean;
     /** 在此项下方画一条分隔线（宽信息条）。 */

@@ -867,7 +867,7 @@ function getChosenOrPrimaryWallpaperDisplay() {
       if (chosen) {
         return chosen;
       }
-    } catch (error) {
+    } catch {
       // The display list is changing; the primary display is the answer for now.
     }
   }

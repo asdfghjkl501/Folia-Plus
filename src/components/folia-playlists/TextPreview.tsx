@@ -5,7 +5,7 @@ import type { TextDetails } from '../../services/foliaPlaylist/txtPlaylist';
 export function TextPreview({details}:{details:TextDetails}) {
     const {total,titles,duplicates,skipped,errors}=details;
     return <div className="flex flex-col gap-2 text-[13px]" data-txt-preview="">
-        <p>TXT 歌单 · {total} 行　匹配 {titles.length}　重复 {duplicates}　待核对 {skipped.length}</p>
+        <p>TXT 歌单 · {total} 行 匹配 {titles.length} 重复 {duplicates} 待核对 {skipped.length}</p>
         {titles.length>0 && <details>
             <summary className="cursor-pointer">预览匹配歌曲</summary>
             <ol style={{maxHeight:136,overflowY:'auto',marginTop:6}}>

@@ -100,8 +100,8 @@ export default function FoliaPlaylistList({ groups, isDaylight, onOpen, onImport
             return Math.abs(event.clientY - rect.y - rect.height / 2);
         };
         const nearest = elements.reduce((a, b) => distance(a) < distance(b) ? a : b);
-        const id = nearest.dataset.foliaRow!;
-        if (id === state.over) return;
+        const id = nearest.dataset.foliaRow;
+        if (!id || id === state.over) return;
         state.over = id;
         const index = (key: string) => rows.findIndex(row => row.playlistId === key);
         setMarker(id === state.source ? undefined : { id, after: index(id) > index(state.source) });

@@ -26,7 +26,7 @@ describe('Folia online search', () => {
         expect(first.hasMore).toBe(true);
         probes.songs.mockClear();
         const next = await searchFoliaOnline('test', 'song', 30, first.nextOffset, first.providerOffsets);
-        expect(probes.songs.mock.calls.map(([id, _query, page]) => [id, page.offset])).toEqual([['a', 17], ['b', 28]]);
+        expect(probes.songs.mock.calls.map(([id, , page]) => [id, page.offset])).toEqual([['a', 17], ['b', 28]]);
         expect(next.results.map(row => row.id)).toEqual(['a-17', 'b-28', 'a-17-second', 'b-28-second']);
         expect(next.hasMore).toBe(false);
     });
@@ -42,6 +42,6 @@ describe('Folia online search', () => {
         probes.ready.mockReturnValue(['b']);
         probes.songs.mockResolvedValue({ items: [], hasMore:false, nextOffset:0 });
         await searchFoliaOnline('test', 'song', 30, 2, new Map([['a',5],['b',9]]));
-        expect(probes.songs.mock.calls.map(([id, _query, page]) => [id, page.offset])).toEqual([['b',9]]);
+        expect(probes.songs.mock.calls.map(([id, , page]) => [id, page.offset])).toEqual([['b',9]]);
     });
 });

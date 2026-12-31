@@ -27,7 +27,9 @@ jobs:
   prepare:
     name: Prepare Cielo build
     runs-on: ubuntu-latest
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[canary]')
+    # 独立仓库：main 的普通推送也构建一次四个平台的安装包（作为 Actions 产物上传，不发布 Release）；
+    # 只有提交信息带 [canary] 或手动触发才进入发布模式。
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[canary]') || github.ref == 'refs/heads/main'
     outputs:
       version: ${{ steps.meta.outputs.version }}
       branch_name: ${{ steps.meta.outputs.branch_name }}
@@ -43,7 +45,7 @@ jobs:
         id: meta
         shell: bash
         env:
-          PUBLISH_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_mode || 'rolling' }}
+          PUBLISH_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_mode || (contains(github.event.head_commit.message, '[canary]') && 'rolling' || 'artifacts') }}
         run: |
           set -euo pipefail
           BASE_VERSION="$(jq -r .version package.json | sed 's/-.*//')"

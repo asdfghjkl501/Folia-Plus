@@ -48,9 +48,8 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
+      # ubuntu-latest 运行器自带 Android SDK（/usr/local/lib/android/sdk），不再用 setup-android
+      # （它的旧版会去安装已被移除的 sdkmanager 'tools' 包而失败）。
       - name: Accept Android licenses
         run: yes | sdkmanager --licenses >/dev/null || true
 

@@ -23,7 +23,7 @@ export const isPerfCheckSurface = !isObsBrowserSourceSurface && !isRemoteControl
 // Tests may stub a bare `document` without DOM methods, so the marker is probed defensively.
 const mobileRoot = typeof document === 'undefined' ? undefined : document.documentElement as Partial<HTMLElement> | undefined;
 const mobileDocument = typeof mobileRoot?.hasAttribute === 'function'
-    && mobileRoot.hasAttribute('data-folia-mobile') === true;
+    && mobileRoot.hasAttribute('data-folia-mobile');
 
 export const isFoliaMobileSurface = (pageLocation?.pathname.endsWith('/mobile.html') ?? false) || mobileDocument;
 

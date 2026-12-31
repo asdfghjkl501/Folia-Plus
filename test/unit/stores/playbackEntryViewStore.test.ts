@@ -34,20 +34,27 @@ afterEach(() => {
 });
 
 describe('playback entry view store', () => {
-    it('defaults to the player when nothing is stored', async () => {
+    // Folia Plus：首次启动采用「资料库优先」默认值（进入队列拼贴墙），之后在设置里改过的值照常生效。
+    it('defaults to the lattice wall when nothing is stored, and applies the library-first defaults once', async () => {
         const store = await loadStore();
-        expect(store.getState().playbackEntryView).toBe('player');
+        expect(store.getState().playbackEntryView).toBe('lattice');
+        expect(storage.get('plus_library_first_v1')).toBe('true');
+
+        store.getState().setPlaybackEntryView('player');
+        expect((await loadStore(Object.fromEntries(storage))).getState().playbackEntryView).toBe('player');
     });
 
     it('reads back the two values stored before stay existed', async () => {
-        expect((await loadStore({ [ENTRY_VIEW_KEY]: 'player' })).getState().playbackEntryView).toBe('player');
-        expect((await loadStore({ [ENTRY_VIEW_KEY]: 'lattice' })).getState().playbackEntryView).toBe('lattice');
+        const applied = { plus_library_first_v1: 'true' };
+        expect((await loadStore({ ...applied, [ENTRY_VIEW_KEY]: 'player' })).getState().playbackEntryView).toBe('player');
+        expect((await loadStore({ ...applied, [ENTRY_VIEW_KEY]: 'lattice' })).getState().playbackEntryView).toBe('lattice');
     });
 
-    it('reads back stay, and falls back to the player for anything unknown', async () => {
-        expect((await loadStore({ [ENTRY_VIEW_KEY]: 'stay' })).getState().playbackEntryView).toBe('stay');
-        expect((await loadStore({ [ENTRY_VIEW_KEY]: 'home' })).getState().playbackEntryView).toBe('player');
-        expect((await loadStore({ [ENTRY_VIEW_KEY]: '' })).getState().playbackEntryView).toBe('player');
+    it('reads back stay, and falls back to the lattice wall for anything unknown', async () => {
+        const applied = { plus_library_first_v1: 'true' };
+        expect((await loadStore({ ...applied, [ENTRY_VIEW_KEY]: 'stay' })).getState().playbackEntryView).toBe('stay');
+        expect((await loadStore({ ...applied, [ENTRY_VIEW_KEY]: 'home' })).getState().playbackEntryView).toBe('lattice');
+        expect((await loadStore({ ...applied, [ENTRY_VIEW_KEY]: '' })).getState().playbackEntryView).toBe('lattice');
     });
 
     it('persists stay and marks the question as answered', async () => {

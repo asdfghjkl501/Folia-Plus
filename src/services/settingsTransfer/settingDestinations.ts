@@ -421,6 +421,7 @@ export const SETTING_DESTINATIONS: Readonly<Record<string, SettingDestination>> 
     'folia_mod_update_checked_at': local('when the background update check last ran'),
     'playback_entry_view': local('which view was open last'),
     'playback_entry_view_chosen': local('which view was chosen on this install'),
+    'plus_library_first_v1': local('one-time marker that this install applied the library-first defaults'),
     // D511（2026-11-08）：墙面工具的队列浮岛开没开，OBS 页面没有（用户 2026-11-08 定：配置码也用于 web 版 OBS 链接，只加 OBS 页面看得到的）
     'wall_tools_queue_island_open': local('a panel that happened to be open'),
     'folia_navidrome_last_section': local('which section of the Navidrome home was open last'),

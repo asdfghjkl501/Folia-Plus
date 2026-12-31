@@ -56,7 +56,6 @@ const readEntryView = (): PlaybackEntryView => {
     // Install the library-first defaults once. Later changes in Settings remain effective.
     if (!getStoredBoolean('plus_library_first_v1', false)) {
         setStoredString(ENTRY_VIEW_KEY, 'lattice');
-        setStoredBoolean('open_player_on_launch', false);
         setStoredBoolean('plus_library_first_v1', true);
         return 'lattice';
     }

@@ -1,4 +1,5 @@
 import type { SongResult } from '../types';
+import { omni } from '../services/onlineMusic/omni';
 import { likesGoToFolia } from './foliaHeart';
 
 // src/utils/resolveSongLiked.ts
@@ -12,5 +13,5 @@ export const resolveSongLiked = (
     song: SongResult | null,
     isFoliaSongLiked: (song: SongResult) => boolean,
 ): boolean => {
-    return Boolean(song && likesGoToFolia(song) && isFoliaSongLiked(song));
+    return Boolean(song && likesGoToFolia(song) && (isFoliaSongLiked(song) || omni.isSongLiked(song)));
 };

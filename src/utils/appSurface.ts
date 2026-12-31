@@ -20,8 +20,10 @@ export const isPerfCheckSurface = !isObsBrowserSourceSurface && !isRemoteControl
 // The phone entry runs the regular library and player with touch-oriented chrome.
 // The web/desktop preview is /mobile.html; the Android package serves the same page as index.html,
 // where the marker attribute on <html> is what tells the two entries apart.
-const mobileDocument = typeof document !== 'undefined'
-    && document.documentElement.hasAttribute('data-folia-mobile');
+// Tests may stub a bare `document` without DOM methods, so the marker is probed defensively.
+const mobileRoot = typeof document === 'undefined' ? undefined : document.documentElement as Partial<HTMLElement> | undefined;
+const mobileDocument = typeof mobileRoot?.hasAttribute === 'function'
+    && mobileRoot.hasAttribute('data-folia-mobile') === true;
 
 export const isFoliaMobileSurface = (pageLocation?.pathname.endsWith('/mobile.html') ?? false) || mobileDocument;
 

@@ -7,9 +7,10 @@ on:
     branches: [main]
     paths-ignore:
       - 'docs/CODEMAP.md'
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 # 串行执行：并发的两次 push 各自 checkout 后推同一个分支会撞车。
 concurrency:
@@ -31,7 +32,8 @@ jobs:
           # 在临时分支上用 workflow_dispatch 补跑的检查 GitHub 也不认，直接推和走 PR 合并都报
           # “2 of 2 required status checks are expected”（run 40492106867、40495357734）。
           # 保护规则只约束非管理员，所以用仓库管理员的 PAT（只授本仓库 contents: write）推送。
-          token: ${{ secrets.CODEMAP_PUSH_TOKEN }}
+          # 独立仓库未配置该密钥时退回仓库自带的 GITHUB_TOKEN（本仓库 main 无分支保护）。
+          token: ${{ secrets.CODEMAP_PUSH_TOKEN || github.token }}
 
       - name: Install Node.js
         uses: actions/setup-node@v6

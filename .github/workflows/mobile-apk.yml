@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+env:
+  # 构建号取工作流运行序号：versionCode 每次递增、versionName 可辨识，装到手机上能分清新旧。
+  APP_VERSION: 0.8.4.${{ github.run_number }}
+
 jobs:
   android:
     name: Build Android APK
@@ -41,12 +45,16 @@ jobs:
           cp -r dist-mobile capacitor-www
           # Capacitor 以 webDir 下的 index.html 为入口：用手机入口页替换桌面首页。
           mv capacitor-www/mobile.html capacitor-www/index.html
+          # 手机端不注册 Service Worker：安装包升级后不能继续被旧缓存页面挡住。
+          rm -f capacitor-www/registerSW.js capacitor-www/sw.js capacitor-www/workbox-*.js capacitor-www/manifest.webmanifest
+          sed -i 's#<script id="vite-plugin-pwa:register-sw"[^>]*></script>##g; s#<link rel="manifest" href="/manifest.webmanifest">##g' capacitor-www/index.html
           # 安卓包内置直连公开曲库的 ziyou 音源模块（CapacitorHttp 原生请求，不依赖额外后端）。
-          cat > capacitor-www/runtime-config.js <<'EOF'
+          cat > capacitor-www/runtime-config.js <<EOF
           window.__FOLIA_RUNTIME_CONFIG__ = Object.assign({}, window.__FOLIA_RUNTIME_CONFIG__, {
               webSources: [
                   { module: '/folia-sources/ziyou/embedded.mjs', apiBase: 'https://music.163.com' }
-              ]
+              ],
+              appVersion: '${APP_VERSION}'
           });
           EOF
 
@@ -79,13 +87,59 @@ jobs:
           npx cap sync android
           chmod +x android/gradlew
 
+      - name: Configure Android version and signing
+        env:
+          ANDROID_VERSION_CODE: ${{ github.run_number }}
+        run: |
+          # 固定签名：每次构建共用同一把调试密钥，后续版本才能直接覆盖安装。
+          cp deploy/android/folia-debug.p12 android/app/folia-debug.p12
+          keytool -list -keystore android/app/folia-debug.p12 -storetype PKCS12 -storepass android | head -8
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          gradle = Path('android/app/build.gradle')
+          text = gradle.read_text()
+          text = re.sub(r'versionCode\s+\d+', f"versionCode {os.environ['ANDROID_VERSION_CODE']}", text, count=1)
+          text = re.sub(r'versionName\s+"[^"]*"', 'versionName "' + os.environ['APP_VERSION'] + '"', text, count=1)
+          if 'signingConfigs' not in text:
+              signing = (
+                  'signingConfigs {\n'
+                  '        debug {\n'
+                  "            storeFile file('folia-debug.p12')\n"
+                  "            storePassword 'android'\n"
+                  "            keyAlias 'foliaplus'\n"
+                  "            keyPassword 'android'\n"
+                  '        }\n'
+                  '    }\n'
+                  '    defaultConfig {'
+              )
+              text = text.replace('defaultConfig {', signing, 1)
+          if 'signingConfig signingConfigs.debug' not in text:
+              text = text.replace(
+                  'buildTypes {\n        release {',
+                  'buildTypes {\n        debug {\n            signingConfig signingConfigs.debug\n        }\n        release {',
+                  1,
+              )
+          gradle.write_text(text)
+          PY
+          grep -q "versionName \"$APP_VERSION\"" android/app/build.gradle
+          grep -q "signingConfig signingConfigs.debug" android/app/build.gradle
+          grep -n "versionCode\|versionName\|signingConfig\|keyAlias" android/app/build.gradle | head -12
+
       - name: Build debug APK
         run: cd android && ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Rename APK with version
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk "Folia-Plus-Mobile-${APP_VERSION}.apk"
+          ls -la "Folia-Plus-Mobile-${APP_VERSION}.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v6
         with:
           name: folia-plus-mobile-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: Folia-Plus-Mobile-*.apk
           if-no-files-found: error
           retention-days: 30

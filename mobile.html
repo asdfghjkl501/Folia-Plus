@@ -11,6 +11,30 @@
     <script src="/runtime-config.js"></script>
     <style>html, body { margin: 0; background: #09090b; }</style>
     <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+    <script>
+        // Older builds registered a service worker that pinned the old page; drop it once so an
+        // upgraded APK or a redeployed site shows the current release instead of cached files.
+        (function () {
+            if (!('serviceWorker' in navigator)) return;
+            navigator.serviceWorker.getRegistrations().then(function (registrations) {
+                if (!registrations.length) return;
+                var controlled = Boolean(navigator.serviceWorker.controller);
+                Promise.all(registrations.map(function (registration) {
+                    return registration.unregister();
+                })).then(function () {
+                    if (window.caches) {
+                        caches.keys().then(function (keys) {
+                            keys.forEach(function (key) { caches.delete(key); });
+                        }).catch(function () {});
+                    }
+                    if (controlled && !sessionStorage.getItem('folia_sw_purged')) {
+                        sessionStorage.setItem('folia_sw_purged', '1');
+                        location.reload();
+                    }
+                }).catch(function () {});
+            }).catch(function () {});
+        })();
+    </script>
 </head>
 <body>
     <div id="root"></div>

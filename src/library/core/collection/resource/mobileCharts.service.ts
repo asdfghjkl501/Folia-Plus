@@ -3,6 +3,7 @@ import type { SongResult } from '../../../../types';
 import type { LibraryCollectionDescriptor } from '../collection.contract';
 import type { CollectionResource } from '../../shared/resource.contract';
 import { omni } from '../../../../services/onlineMusic/omni';
+import { builtinSourcesSettled } from '../../../../services/onlineMusic/sourceReadiness';
 import { isFoliaMobileSurface } from '../../../../utils/appSurface';
 import { getPlaybackSongKey } from '../../../../utils/appPlaybackGuards';
 import { createCollectionResourceState } from './collectionResourceState.service';
@@ -61,7 +62,9 @@ function refresh(chart: Chart) {
     const entry = entryFor(chart);
     if (entry.pending) return entry.pending;
     let fromCache = false;
-    entry.pending = fetchChart(chart).catch(async (error: unknown) => {
+    // The web build registers ziyou from the deployer's external web source once its module arrives;
+    // waiting for the sources keeps the first read from failing just because it ran before that.
+    entry.pending = builtinSourcesSettled().then(() => fetchChart(chart)).catch(async (error: unknown) => {
         if (entry.tracks) throw error;
         const saved = await readOnlineTracksCache(chart);
         if (!saved.tracks.length || saved.snapshotTime <= 0) throw error;

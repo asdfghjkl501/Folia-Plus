@@ -10,12 +10,23 @@ import './touch.css';
 
 type ChartList = { musicList?: { artwork?: string }[] };
 
+// The catalogue backend configured by runtime-config.js (same-origin /ziyou on the web build, the
+// deployed service address inside the Android package).
+function ziyouApiBase(): string {
+    const sources = typeof window === 'undefined' ? undefined : window.__FOLIA_RUNTIME_CONFIG__?.webSources;
+    const entry = Array.isArray(sources)
+        ? sources.find(source => typeof source?.module === 'string' && source.module.includes('ziyou'))
+        : undefined;
+    const base = typeof entry?.apiBase === 'string' && entry.apiBase.trim() ? entry.apiBase.trim() : '/ziyou';
+    return base.replace(/\/+$/, '');
+}
+
 function Sleeve({ id }: { id: string }) {
     const [cover,setCover] = useState('');
     useEffect(() => {
         const controller = new AbortController();
         // Artwork comes from the same public catalogue as the chart.
-        fetch('/ziyou/list?id=' + encodeURIComponent(id), {signal: controller.signal, credentials:'omit'})
+        fetch(ziyouApiBase() + '/list?id=' + encodeURIComponent(id), {signal: controller.signal, credentials:'omit'})
             .then(response => response.ok ? response.json() as Promise<ChartList | null> : null)
             .then((data) => {
                 const covers = data?.musicList?.filter(song => song.artwork);

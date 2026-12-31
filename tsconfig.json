@@ -44,6 +44,7 @@
     "plus",
     "node_modules",
     "dist",
+    "dist-mobile",
     "release",
     "sync-server",
     "original",

@@ -41,6 +41,14 @@ jobs:
           cp -r dist-mobile capacitor-www
           # Capacitor 以 webDir 下的 index.html 为入口：用手机入口页替换桌面首页。
           mv capacitor-www/mobile.html capacitor-www/index.html
+          # 安卓包内置直连公开曲库的 ziyou 音源模块（CapacitorHttp 原生请求，不依赖额外后端）。
+          cat > capacitor-www/runtime-config.js <<'EOF'
+          window.__FOLIA_RUNTIME_CONFIG__ = Object.assign({}, window.__FOLIA_RUNTIME_CONFIG__, {
+              webSources: [
+                  { module: '/folia-sources/ziyou/embedded.mjs', apiBase: 'https://music.163.com' }
+              ]
+          });
+          EOF
 
       - name: Set up Java
         uses: actions/setup-java@v4

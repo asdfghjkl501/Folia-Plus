@@ -1,0 +1,14 @@
+{
+  "name": "folia-plus-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Folia Plus 手机版静态站点与自由音乐（ziyou）后端",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

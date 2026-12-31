@@ -1,0 +1,146 @@
+/* Touch layout, mounted by the mobile entry only. */
+.fm {
+  --mint:#a5f5d4; --dim:#a4a6af; --line:#ffffff12; --bg:#111214;
+  --edge:clamp(15px,5vw,26px);
+  position:fixed; inset:0; z-index:120; display:flex; flex-direction:column;
+  color:#fafafa; background:var(--bg); color-scheme:dark;
+  font: 15px/1.42 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  text-align:left; isolation:isolate; -webkit-tap-highlight-color:transparent;
+}
+.fm * {box-sizing:border-box; min-width:0}
+.fm button {display:flex; align-items:center; justify-content:center; gap:7px; padding:0; min-width:44px; min-height:44px;
+  background:none; border:0; border-radius:12px; color:inherit; font:inherit; cursor:pointer; touch-action:manipulation}
+.fm button:active {opacity:.72; transform:scale(.974)}
+.fm button:focus-visible {outline:2px solid var(--mint)}
+.fm button:disabled {opacity:.42}
+.fm svg {width:22px; height:22px; flex:none; stroke-width:1.85}
+.fm small {font-size:12px; color:var(--dim); line-height:1.45}
+.fm h1,.fm h2,.fm p {margin:0; padding:0}
+.fm img {object-fit:cover; display:block}
+.fm .fm-page {flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; touch-action:pan-y;
+  padding:0 var(--edge) 18px; scrollbar-width:none; width:min(100%,720px); margin:auto}
+.fm-head,.fm-heading,.fm-row,.fm-mini,.fm-controls,.fm-line {display:flex; align-items:center}
+.fm-head {height:68px; gap:2px; margin:0 -9px 0 0}
+.fm-head h1 {font-size:23px; font-weight:750; letter-spacing:-.8px; flex:1; display:flex; align-items:center; gap:8px}
+.fm-head h1 svg {width:30px; height:30px; stroke-width:2.7; color:var(--mint)}
+.fm-head h1 sup {font-size:15px; color:var(--mint); margin-left:-6px; top:-.38em; position:relative}
+.fm-heading {justify-content:space-between; min-height:48px; gap:8px; margin-top:10px}
+.fm-heading h2 {font-size:19px; font-weight:680; letter-spacing:.2px}
+.fm-heading button {color:var(--dim); font-size:13px; gap:4px}
+.fm-heading svg {width:18px}
+.fm .fm-grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:5px 0 12px}
+.fm .fm-card {position:relative; overflow:hidden; isolation:isolate; display:flex; flex-direction:column; align-items:flex-start;
+  justify-content:space-between; aspect-ratio:1.19; padding:14px; color:white; border-radius:18px;
+  background:linear-gradient(130deg,var(--light) 0%,var(--tone) 76%); box-shadow:inset 0 0 0 1px #ffffff1c}
+.fm-card:nth-child(1) {--light:#e45d51;--tone:#822431}
+.fm-card:nth-child(2) {--light:#507fdb;--tone:#293768}
+.fm-card:nth-child(3) {--light:#399987;--tone:#155447}
+.fm-card:nth-child(4) {--light:#a473cf;--tone:#4e326f}
+.fm .fm-card strong {font-size:clamp(20px,5.5vw,26px); font-weight:730; line-height:1.18; position:relative; z-index:2; text-shadow:0 1px 9px #0002}
+.fm .fm-card svg {height:20px; width:20px}
+.fm .fm-mark {display:flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:#ffffff29; backdrop-filter:blur(10px)}
+.fm .fm-record {width:79%; aspect-ratio:1; position:absolute; bottom:-24%; right:-22%; border-radius:50%; z-index:-1;
+  background:repeating-radial-gradient(circle,#fff2 0px,transparent .75px,transparent 3px),conic-gradient(#111115,#47474a,#111115 29%,#16151b 49%,#535356 65%,#17151a 79%,#121216);
+  box-shadow:0 4px 14px #07051055; border:2px solid #171719}
+.fm .fm-sleeve {position:absolute; right:12%; bottom:-9%; width:57%; aspect-ratio:1; transform:rotate(-12deg);
+  box-shadow:0 6px 16px #0006; border-radius:6px; background:linear-gradient(140deg,var(--tone),var(--light)); z-index:-1; overflow:hidden}
+.fm .fm-sleeve img {width:100%; height:100%}
+.fm .fm-row {gap:12px; padding:4px 0; min-height:64px}
+.fm .fm-main {flex:1; display:flex; align-items:center; justify-content:flex-start; gap:12px; text-align:left; min-height:54px}
+.fm .fm-pic {flex:none; width:48px; height:48px; border-radius:10px; background:#ffffff0e; color:var(--mint); overflow:hidden; display:grid; place-items:center}
+.fm-pic img {width:100%;height:100%}
+.fm .fm-meta {flex:1; text-align:left}
+.fm .fm-meta b,.fm .fm-meta small {display:block; white-space:nowrap; text-overflow:ellipsis; overflow:hidden}
+.fm .fm-meta b {font-weight:570; font-size:15px}
+.fm .fm-meta small {margin-top:3px; font-size:13px}
+.fm .fm-num {width:20px; flex:none; color:var(--dim); text-align:center; font-weight:560; font-size:13px; font-variant-numeric:tabular-nums}
+.fm .fm-row:nth-child(-n+3) .fm-num,.fm .fm-active .fm-meta b,.fm .fm-active .fm-num {color:var(--mint)}
+.fm .fm-extra {color:#c3c6cd; margin-right:-6px}
+.fm .fm-extra svg {width:20px; height:20px}
+.fm .fm-bar {display:flex; align-items:center; gap:10px; margin:6px 0 12px}
+.fm .fm-primary {border-radius:24px; background:var(--mint); color:#101915; padding:0 20px; font-weight:630}
+.fm .fm-bar .fm-primary {flex:1}
+.fm .fm-bar button:not(.fm-primary) {border-radius:24px; background:#ffffff0d; padding:0 14px}
+.fm .fm-bar svg {width:18px}
+.fm .fm-foot {flex:none; background:#18191b; border-top:1px solid var(--line); padding:0 12px max(6px,env(safe-area-inset-bottom)); z-index:2}
+.fm .fm-tabs {display:flex; justify-content:space-around; max-width:680px; margin:auto; padding-top:3px}
+.fm .fm-tabs button {flex:1; flex-direction:column; font-size:11px; color:var(--dim); height:57px; gap:3px}
+.fm .fm-tabs button[aria-current=true] {color:var(--mint);font-weight:640}
+.fm .fm-mini {max-width:680px; margin:9px auto 0; background:#282a2e; padding:5px 6px 5px 9px; position:relative; overflow:hidden; border-radius:15px}
+.fm .fm-mini .fm-main {gap:10px; min-height:46px}
+.fm .fm-mini .fm-pic {width:39px; height:39px; border-radius:8px}
+.fm .fm-mini .fm-meta b {font-size:14px}
+.fm .fm-mini .fm-meta small {font-size:12px;margin-top:1px}
+.fm .fm-mini progress {position:absolute; left:6px; height:2px; width:calc(100% - 12px); bottom:0; background:none; border:0; accent-color:var(--mint)}
+.fm progress::-webkit-progress-bar {background:#ffffff13}
+.fm progress::-webkit-progress-value {background:var(--mint)}
+.fm .fm-full {position:absolute; inset:0; padding:max(8px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));
+  background:linear-gradient(#252c31,#121316); display:flex; flex-direction:column; z-index:5; overflow:auto; isolation:isolate}
+.fm .fm-haze {position:absolute; z-index:-1; inset:0; width:100%; height:100%; filter:blur(60px); opacity:.23; pointer-events:none}
+.fm .fm-full header {display:flex; justify-content:space-between; align-items:center; min-height:54px; gap:12px}
+.fm .fm-full header b {font-size:14px}
+.fm .fm-art {display:grid; place-items:center; flex:1; min-height:90px; padding:12px 0}
+.fm .fm-art .fm-pic {width:min(78vw,40dvh,390px); height:auto; aspect-ratio:1; border-radius:20px; box-shadow:0 16px 38px #0005}
+.fm .fm-full .fm-meta {flex:none}
+.fm .fm-full .fm-meta b {font-size:23px; font-weight:660}
+.fm .fm-full .fm-meta small {font-size:15px}
+.fm .fm-controls {justify-content:space-evenly; margin:12px 0 4dvh}
+.fm .fm-controls button {width:56px; height:56px; border-radius:50%}
+.fm .fm-controls svg {width:29px; height:29px}
+.fm .fm-controls .fm-primary {width:72px; height:72px}
+.fm .fm-controls .fm-primary svg {flex:none}
+.fm .fm-line {justify-content:space-between; font-size:12px; font-variant-numeric:tabular-nums; margin-top:-6px; color:#ddde}
+.fm .fm-seek {margin:8px 0 0; width:100%; height:44px; cursor:pointer; accent-color:var(--mint); touch-action:none}
+.fm form {display:flex; align-items:center; margin:6px 0 14px; border-radius:15px; background:#ffffff0e; padding:0 4px 0 14px; gap:10px}
+.fm input[type=search] {flex:1; font:inherit; font-size:16px; height:48px; border:0; background:none; color:white; outline:0; user-select:text}
+.fm .fm-note {padding:24px 0; color:var(--dim); text-align:center}
+@media(max-width:355px){
+  .fm .fm-card {padding:11px; aspect-ratio:1.1}
+  .fm .fm-grid {gap:9px}
+  .fm .fm-main,.fm .fm-row {gap:8px}
+  .fm .fm-num {width:17px}
+  .fm .fm-pic {width:42px;height:42px}
+  .fm .fm-head {height:57px}
+}
+@media(min-width:560px){
+  .fm .fm-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .fm .fm-card {aspect-ratio:1}
+}
+@media(max-height:525px) and (orientation:landscape){
+  .fm .fm-full {display:grid; grid-template-columns:36% 1fr; grid-template-rows:48px 1fr 68px 78px; column-gap:24px; padding-block:4px}
+  .fm .fm-full header {grid-column:1/-1}
+  .fm .fm-art {grid-row:2/5}
+  .fm .fm-art .fm-pic {width:min(31vw,62dvh)}
+  .fm .fm-full .fm-meta {align-self:center}
+  .fm .fm-controls {margin:0}
+  .fm .fm-controls .fm-primary {width:56px;height:56px}
+}
+.fm .fm-lyrics {flex:1; min-height:0; display:flex; flex-direction:column; gap:14px; justify-content:center; font-size:16px; color:#ffffff84; overflow:hidden}
+.fm .fm-lyrics .fm-current,.fm .fm-full [aria-pressed=true] {color:var(--mint)}
+.fm .fm-full .fm-meta {width:100%}
+.fm .fm-head h1 {overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+.fm .fm-lyrics p {overflow:hidden; text-overflow:ellipsis}
+.fm .fm-head:has([aria-label]) small {flex:none}
+.fm .fm-page:has([data-track]) .fm-head {position:sticky; top:0; z-index:1; background:var(--bg)}
+.fm .fm-full .fm-art .fm-pic {flex-shrink:1}
+.fm .fm-full .fm-haze {object-fit:cover}
+.fm .fm-lyrics {grid-row:2/5}
+.fm .fm-main > svg {color:var(--dim);width:18px}
+.fm .fm-head:has(.fm-note) {background:none}
+.fm .fm-page:has([data-track]) .fm-head {margin-left:-8px}
+.fm .fm-pic img {min-height:100%}
+@media(max-height:610px) and (orientation:portrait) {
+  .fm .fm-full .fm-art .fm-pic {width:min(66vw,32dvh)}
+  .fm .fm-controls {margin:6px 0}
+  .fm .fm-full .fm-controls button {width:50px;height:50px}
+  .fm .fm-full .fm-controls .fm-primary {width:58px;height:58px}
+}
+.fm .fm-tabs[aria-hidden=true] {visibility:hidden}
+.fm .fm-card .fm-sleeve svg {width:70%;height:70%;margin:15%;opacity:.7}
+.fm .fm-tabs button[aria-current=true] svg {stroke-width:2.2}
+html[data-folia-mobile] body:has([role="dialog"]:not(.fm-full)) #touch-root .fm {z-index:10;pointer-events:none}
+html[data-folia-mobile]:has(.fm) [data-folia-split-wall] {visibility:hidden!important;pointer-events:none!important}
+html[data-folia-mobile] :is(.scratchpad-root,.scratchpad-edge,.scratchpad-drawer,
+    [data-ponder="scratchpad"],[data-bravais-action="collect"],[data-scratchpad-action]) {display:none!important}
+

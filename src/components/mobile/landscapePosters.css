@@ -1,0 +1,106 @@
+/* Keep the original portrait flow, including the selected poster's offset parent. */
+.queue-focus { display: contents; }
+html[data-folia-mobile] .song-rail[data-song-wall="queue"] .queue-focus > .song-feature {
+    width: min(100%, max(268px, var(--phone-h) - 84px));
+    margin-inline: auto;
+}
+
+html[data-folia-mobile][data-wall-direction] .song-rail[data-song-wall] .song-grid {
+    width: 100%;
+    max-width: none;
+}
+html[data-folia-mobile][data-wall-direction="landscape"] .song-rail[data-song-wall] {
+    --feature-edge: min(var(--phone-h), max(242px, var(--phone-w) - 208px));
+    container: poster-rail / inline-size;
+}
+html[data-wall-direction="landscape"] .song-grid > article {
+    grid-area: var(--poster-landscape);
+}
+@container poster-rail (width >= 800px) {
+    html[data-wall-direction="landscape"] .song-grid > article {
+        grid-area: var(--poster-wide);
+    }
+}
+html[data-wall-direction="landscape"] .song-grid > article:nth-last-child(-n+2):first-child,
+html[data-wall-direction="landscape"] .song-grid > article:nth-child(2):last-child {
+    max-height: var(--phone-h);
+    width: 100%;
+}
+html[data-folia-mobile][data-wall-direction="landscape"] .song-rail .queue-focus {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--feature-edge) minmax(0, 1fr);
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 4px;
+}
+html[data-folia-mobile][data-wall-direction="landscape"] .song-rail[data-song-wall="queue"] .queue-focus > .song-feature {
+    width: 100%;
+    margin: 0;
+}
+.queue-neighbors {
+    display: grid;
+    gap: 4px;
+    height: var(--feature-edge);
+    grid-auto-rows: minmax(0, 1fr);
+}
+.queue-neighbors > article {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+}
+.queue-neighbors .song-caption { inset: auto 8px 8px; }
+.queue-neighbors .song-caption strong { font-size: clamp(12px, 3.6vmin, 16px); }
+
+/* Leave room for the fixed corner controls when the panel is centered. */
+html[data-wall-direction="landscape"] .chart-lead .song-grid article:first-child .song-caption {
+    left: min(60px, 46%);
+}
+html[data-wall-direction="landscape"] .chart-lead .song-grid article:last-child .song-caption {
+    right: min(54px, 46%);
+}
+.queue-neighbors:first-child > article:first-child .song-rank { left: auto; right: 8px; }
+.queue-neighbors > article:nth-child(2) .song-face::after {
+    background: linear-gradient(#000b, transparent 55%);
+}
+.queue-neighbors > article:nth-child(2) .song-caption { inset: 8px 5px auto 36px; }
+.queue-neighbors > article:nth-child(2) .song-rank { left: 5px; }
+@container poster-rail (width < 630px) {
+    .queue-neighbors .song-caption strong { font-size: 12px; }
+    .queue-neighbors .song-caption small { font-size: 10px; }
+}
+
+/* A narrow side cell can be rectangular. Keep the full artwork over a soft edge fill. */
+html[data-wall-direction="landscape"] :is(.queue-neighbors, .song-grid:has(> article:only-child), .song-grid:has(> article:nth-child(2):last-child)) .song-face::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    background: center / cover var(--poster-art);
+    filter: blur(14px) brightness(.72);
+}
+
+html[data-folia-mobile] .song-rail .chart-tail .song-grid,
+html[data-folia-mobile] .song-rail[data-song-wall="queue"] > :last-child {
+    margin-bottom: 0;
+}
+.queue-neighbors:empty {
+    position: relative;
+    overflow: hidden;
+}
+.queue-neighbors:empty::before {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    background: center / cover var(--focus-art);
+    filter: blur(18px) brightness(.65);
+}
+html[data-folia-mobile] .chart-lead .song-grid > article:first-child .song-rank {
+    left: 56px;
+}
+html[data-wall-direction="landscape"] .chart-lead .song-grid > article:last-child .song-save,
+html[data-wall-direction="portrait"] .chart-lead .song-grid > article:nth-child(2) .song-save {
+    top: 55px;
+}
+html[data-wall-direction="landscape"] .chart-lead .song-grid > article:last-child .song-rank {
+    top: 4px;
+    left: 4px;
+}

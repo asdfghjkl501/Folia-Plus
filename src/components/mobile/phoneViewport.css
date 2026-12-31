@@ -1,0 +1,182 @@
+/* All fixed app surfaces share the same safe, dynamically sized containing block. */
+html[data-folia-mobile] {
+    --phone-w: calc(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+    --phone-h: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    --phone-pad: clamp(6px, 3vmin, 16px);
+    overscroll-behavior: none;
+}
+html[data-folia-mobile] body { overflow: hidden; }
+html[data-folia-mobile] #root {
+    position: fixed;
+    top: env(safe-area-inset-top, 0px);
+    left: env(safe-area-inset-left, 0px);
+    width: var(--phone-w);
+    height: var(--phone-h);
+    contain: layout;
+    overflow: clip;
+}
+html[data-folia-mobile] #root > .fixed.inset-0 {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+html[data-folia-mobile] :is([role="dialog"], [aria-modal="true"], dialog, .st-window) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: min(100%, calc(var(--phone-w) - 2 * var(--phone-pad)));
+    max-height: calc(var(--phone-h) - 2 * var(--phone-pad));
+}
+html[data-folia-mobile] .fixed.inset-0:has(> .st-window) { padding: var(--phone-pad); }
+html[data-folia-mobile] .st-window { height: min(92dvh, var(--phone-h) - 2 * var(--phone-pad)); }
+html[data-folia-mobile] :is([role="dialog"], dialog) :is(input, textarea, select) {
+    min-width: 0;
+    max-width: 100%;
+}
+html[data-folia-mobile] :is([role="dialog"], dialog) :is(h1,h2,h3,p) { overflow-wrap: anywhere; }
+html[data-folia-mobile] :is([role="menu"], [role="listbox"]) {
+    max-width: calc(var(--phone-w) - 2 * var(--phone-pad));
+    max-height: calc(var(--phone-h) - 2 * var(--phone-pad));
+    overflow-y: auto;
+}
+html[data-folia-mobile] [data-testid="panel-toggle"] { max-width: calc(var(--phone-w) - 24px); }
+html[data-folia-mobile] .lattice-tools { max-height: calc(var(--phone-h) - 24px); }
+html[data-folia-mobile] .bravais-seam-home-row.is-compact {
+    padding-inline: clamp(4px, 8vw - 21px, 14px);
+    gap: clamp(2px, 10vw - 30px, 10px);
+}
+html[data-folia-mobile] .bravais-seam .bravais-seam-home-row .bravais-seam-home-tab {
+    padding-inline: clamp(5px, 2.3vw, 10px);
+    font-size: clamp(11px, 3.3vw, 14px);
+}
+/* Fit the ten entries to each page. At low heights native vertical scrolling takes over. */
+html[data-folia-mobile] #mobile-hot-chart.mh-sheet {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: clamp(40px, 6dvh, 52px) minmax(0,1fr) clamp(40px, 5.5dvh, 48px);
+    --mh-font: clamp(12px, min(3.8vw, 2.2dvh), 15px);
+    --mh-art: clamp(26px, min(8.2vw, 5dvh), 38px);
+}
+html[data-folia-mobile] #mobile-hot-chart.mh-sheet header button:not(.mh-title) {
+    min-width: clamp(32px, 11vw, 46px);
+    min-height: 38px;
+}
+html[data-folia-mobile] #mobile-hot-chart.mh-sheet .mh-title {
+    max-width: none;
+    min-width: 0;
+    flex: 0 1 auto;
+    font-size: clamp(15px, 4.7vw, 21px);
+}
+html[data-folia-mobile] #mobile-hot-chart.mh-sheet .mh-count {
+    flex: 1 0 clamp(32px, 10vw, 56px);
+    text-overflow: ellipsis;
+}
+html[data-folia-mobile] #mobile-hot-chart.mh-sheet ol {
+    min-height: 0;
+    padding-inline: var(--phone-pad);
+    grid-auto-rows: minmax(clamp(33px, calc(8dvh - 16px), 44px), 1fr);
+    overflow-x: hidden;
+}
+html[data-folia-mobile] #mobile-hot-chart.mh-sheet .mh-song {
+    min-height: 0;
+    gap: clamp(5px, 2.3vw, 13px);
+}
+html[data-folia-mobile] #mobile-hot-chart.mh-sheet footer {
+    padding-inline: var(--phone-pad);
+}
+html[data-folia-mobile] #mobile-hot-chart.mh-sheet footer button {
+    min-height: 38px;
+    margin: 0;
+    font-size: clamp(12px, 3.3vw, 14px);
+}
+html[data-folia-mobile] .song-rail[data-song-wall="chart"] .chart-lead:has(article) {
+    min-height: 0;
+    padding-top: 0;
+}
+html[data-folia-mobile] .song-rail[data-song-wall="chart"] .chart-tail {
+    min-height: calc(var(--phone-h) + 4px);
+    padding-bottom: 0;
+}
+html[data-folia-mobile] .song-rail[data-song-wall="chart"] .chart-tail:has(article) {
+    min-height: 0;
+}
+html[data-folia-mobile] .song-rail[data-song-wall="queue"] {
+    padding-block: 0;
+}
+html[data-folia-mobile] .song-rail[data-song-wall="queue"] > :is(.song-grid,.song-feature) {
+    width: min(100%, max(268px, var(--phone-h) - 84px));
+    margin-inline: auto;
+}
+html[data-folia-mobile] .song-feature .lattice-poster-controls {
+    right: 3%;
+    left: 3%;
+    width: 94%;
+}
+html[data-folia-mobile] .song-feature .lattice-chrome-transport {
+    min-height: 82px;
+    gap: 4px;
+}
+html[data-folia-mobile] .song-feature .lattice-chrome.is-revealed :is(.lattice-chrome-details,.lattice-chrome-actions) {
+    display: contents;
+}
+html[data-folia-mobile] .song-feature .lattice-chrome button[data-action] {
+    min-width: 0;
+    height: 82px;
+    flex: 1 1 0;
+}
+html[data-folia-mobile] .song-feature .lattice-chrome button svg { width: 32px; height: 32px; }
+html[data-folia-mobile] .song-feature .lattice-chrome-time { font-size: 21px; padding-left: 4px; }
+html[data-folia-mobile] .song-feature .lattice-progress input { height: 74px; }
+@media (max-height: 510px) {
+    html[data-folia-mobile] [data-folia-split-wall][data-bravais-seam-axis="y"] #fp-author {
+        gap: 12px;
+    }
+    html[data-folia-mobile] [data-folia-split-wall][data-bravais-seam-axis="y"] #fp-author svg {
+        width: 32px; height: 32px;
+    }
+    html[data-folia-mobile] [data-folia-split-wall][data-bravais-seam-axis="y"] #fp-author dl {
+        font-size: 15px; gap: 1px 8px;
+    }
+    html[data-folia-mobile] [data-folia-split-wall][data-bravais-seam-axis="y"] #fp-author dt { font-size: 14px; }
+    html[data-folia-mobile] [data-folia-split-wall][data-bravais-seam-axis="y"] [data-library-card] .lattice-poster-copy {
+        left: 12px; bottom: 4px;
+    }
+    html[data-folia-mobile] [data-folia-split-wall][data-bravais-seam-axis="y"] .lattice-poster-copy strong { font-size: 21px; }
+    html[data-folia-mobile] [data-folia-split-wall][data-bravais-seam-axis="y"] .lattice-poster-copy small { font-size: 14px; }
+    html[data-folia-mobile] .song-feature .lattice-poster.is-expanded .lattice-poster-copy { bottom: 190px; }
+}
+
+html[data-folia-mobile] .bravais-seam .bravais-seam-home-row :is(.folia-mobile-search, .folia-mobile-light) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 clamp(34px, 10.5vw, 42px);
+  width: clamp(34px, 10.5vw, 42px);
+  height: 42px;
+  padding: 0;
+}
+
+html[data-folia-mobile] .bravais-seam .folia-mobile-search svg {
+  width: 19px;
+  height: 19px;
+}
+
+html[data-folia-mobile] .bravais-seam .bravais-seam-home-row.is-compact :is([data-bravais-seam-action="search"], [data-bravais-seam-action="queue"], [data-bravais-seam-action="more"]) {
+    display: none;
+}
+
+/* The panel's own content height and scroll area follow the rotated phone frame. */
+html[data-folia-mobile] .st-window[data-testid="unified-panel-surface"] {
+    height: auto;
+    max-width: min(360px, var(--phone-w) - 24px);
+}
+html[data-folia-mobile] [data-testid="unified-panel-surface"] span:has(> button[data-ponder-panel-tab-button]) {
+    flex: 1 1 0;
+}
+
+/* The wall can be turned independently of the device viewport. */
+html[data-folia-mobile][data-wall-turn] :is(.dock-companion--panel, .dock-companion--panel-surface).is-docked {
+    --dock-capsule-right: max(12px, (var(--phone-w) - min(520px, 100vw - 24px)) / 2);
+}
+html[data-folia-mobile][data-wall-turn] .dock-companion--panel-surface.is-docked [data-testid="unified-panel-surface"] {
+    max-width: min(360px, var(--phone-w) - 2 * var(--dock-capsule-right));
+}

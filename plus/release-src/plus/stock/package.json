@@ -1,0 +1,72 @@
+{
+  "name": "folia-major",
+  "productName": "Folia",
+  "desktopName": "folia-major.desktop",
+  "description": "Lyrics Reimagine",
+  "author": {
+    "name": "chthollyphile",
+    "email": "chthollyphile@users.noreply.github.com"
+  },
+  "private": true,
+  "version": "0.8.4",
+  "license": "AGPL-3.0",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@google/genai": "^2.24.0",
+    "@xhayper/discord-rpc": "^1.5.1",
+    "@yakult-green-tea/qq-music-api": "3.3.9",
+    "axios": "^1.20.0",
+    "bgutils-js": "4.0.3",
+    "bodian-music-api": "0.1.2",
+    "busboy": "^1.6.0",
+    "electron-store": "^11.0.2",
+    "electron-updater": "^6.8.9",
+    "fflate": "^0.8.3",
+    "file-type": "^21.3.4",
+    "googlevideo": "4.1.1",
+    "koffi": "^3.3.1",
+    "kugoumusicapi": "https://github.com/MakcRe/KuGouMusicApi/archive/refs/tags/v1.6.0.tar.gz",
+    "music-metadata": "^11.16.1",
+    "ws": "^8.21.3",
+    "youtubei.js": "18.1.0"
+  },
+  "overrides": {
+    "@babel/plugin-transform-runtime": "7.29.7",
+    "concurrently": {
+      "shell-quote": "1.12.0"
+    },
+    "@discordjs/rest": {
+      "undici": "^6.27.0"
+    },
+    "qs": "6.16.0",
+    "three-stdlib": {
+      "fflate": "$fflate"
+    }
+  },
+  "optionalDependencies": {
+    "@lox-audioserver/node-librespot": "0.5.1"
+  },
+  "coven": {
+    "config": "dev/coven/config.json"
+  },
+  "foliaReleaseChannel": "realeco",
+  "foliaBundledSources": [
+    "appleMusic",
+    "bodian",
+    "fnmusic",
+    "kugou",
+    "lxmusic",
+    "qq",
+    "spotify",
+    "ytm"
+  ],
+  "foliaLyricFallbackPlatforms": [
+    "netease",
+    "qq",
+    "kugou"
+  ]
+}

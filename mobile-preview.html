@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Folia Plus · 手机预览</title>
+    <link rel="stylesheet" href="/src/components/mobile/preview.css">
+</head>
+<body>
+    <header>
+        <h1>Folia Plus <span>手机预览</span></h1>
+        <div class="device-options" role="group" aria-label="设备预览">
+            <button type="button" data-device="android" aria-pressed="true">Android</button>
+            <button type="button" data-device="iphone" aria-pressed="false">iPhone</button>
+        </div>
+    </header>
+    <main data-device="android">
+        <iframe src="./mobile.html" title="Folia Plus 手机界面"></iframe>
+    </main>
+    <script type="module" src="/src/components/mobile/preview.ts"></script>
+</body>
+</html>

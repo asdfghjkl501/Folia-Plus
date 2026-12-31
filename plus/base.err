@@ -1,0 +1,28 @@
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/services/localMetadataFill.ts is dynamically imported by src/services/prefetchService.ts but also statically imported by src/components/app/command-palette-context/buildSettingsCommandContext.ts, src/components/app/local-song-edit/localSongEdit.ts, src/components/modal/settings/pages/localLibrary/OnlineFillGroup.tsx, src/components/modal/settings/pages/localLibrary/useLocalMetadataFillProgress.ts, src/services/localMusicService.ts, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/services/localMusicService.ts is dynamically imported by src/components/local-folder-access/localFolderAccessCheck.ts but also statically imported by src/App.tsx, src/components/app/playback/source/songAudioSource.ts, src/components/app/playback/start/useLibraryPlaybackController.ts, src/components/modal/settings/pages/LyricsPage.tsx, src/components/modal/settings/pages/localLibrary/IgnoreRulesGroup.tsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/services/localLyricsMatch.ts is dynamically imported by src/components/app/playback/start/useLibraryPlaybackController.ts, src/services/prefetchService.ts but also statically imported by src/components/panelTab/LocalTab.tsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/services/lyricExport/currentSongExport.ts is dynamically imported by src/components/command-palette/commands/lyricExportCommands.ts but also statically imported by src/components/panelTab/LyricFileButton.tsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/mods/market/useModMarketStore.ts is dynamically imported by src/components/command-palette/commands/modsCommands.ts, src/components/external-sources/externalSourceInstall.ts, src/components/external-sources/useRecommendedModName.ts, src/components/qishui-retired/qishuiRetiredNotice.ts but also statically imported by src/components/modal/settings/pages/ModsPage.tsx, src/mods/market/ModDetailPane.tsx, src/mods/market/ModsWorkbench.tsx, src/mods/runtime/mainWindowStart.ts, dynamic import will not move module into another chunk.
+
+[33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 16.7s of this 17.5s build (95%).
+The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - plugin nebbia-strokes generateBundle (54%, 9.4s, 1 call)
+  - plugin vite-plugin-pwa:build closeBundle (12%, 2.1s, 1 call)
+  - plugin vite:css transform (12%, 2.1s, 41 calls)
+  - plugin vite:prepare-out-dir renderStart (7%, 1.2s, 1 call)
+Additional callback time came from the callbacks below and from callbacks under 1s.
+3 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+  - plugin vite:asset load (29 calls)
+  - plugin vite:worker-import-meta-url transform (8 calls)
+  - plugin vite:build-html transform (3 calls)
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+

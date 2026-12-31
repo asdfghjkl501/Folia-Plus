@@ -1,0 +1,25 @@
+html[data-phone-player] [data-phone-back] {
+    top: 12px;
+    left: 12px;
+    width: 44px;
+    height: 44px;
+    color: white;
+    background: #19191bd9;
+    border: 1px solid #ffffff18;
+    border-radius: 50%;
+}
+
+/* Keep the tool handle and its lyric picker on the right of the logical screen. */
+html[data-folia-mobile][data-phone-player][data-wall-direction="landscape"]
+    :is(.dock-companion--panel, .dock-companion--panel-surface).is-docked {
+    --dock-capsule-right: 12px;
+}
+
+html[data-phone-player][data-player-idle] :is(
+    [data-phone-back], .wall-orientation, [data-testid="page-ponder-touch-button"],
+    .dock-companion, .compact-capsule, [data-testid="unified-panel-surface"], [data-toast-card], [data-testid="lyric-style-popover"]
+) {
+    visibility: hidden !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+}

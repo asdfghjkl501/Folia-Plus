@@ -1,0 +1,82 @@
+/* The leftmost part of a large frame can lie off-screen beside the divider.
+   Put text on the edge nearest the visible divider. */
+[data-folia-split-wall] [data-bravais-half="left"] .lattice-poster-copy {
+    text-align: right;
+}
+/* 首数已在副标题里显示，省去左上方重复且可能被裁掉的角标。 */
+[data-folia-split-wall] [data-bravais-half="left"] [data-library-card] .lattice-poster-badge {
+    display: none;
+}
+
+
+html[data-folia-mobile] .mh-directory .mh-state { min-height: 32vh; }
+
+html[data-folia-mobile] [data-folia-split-wall][data-bravais-seam-axis="y"] {
+    --lattice-poster-tint-effective-opacity: .14;
+}
+html[data-folia-mobile] [data-folia-split-wall][data-bravais-seam-axis="y"] [data-library-card] .lattice-poster-copy {
+    text-align: left;
+    left: 21px;
+    bottom: 18px;
+    text-shadow: 0 2px 10px #0009;
+}
+html[data-folia-mobile] [data-folia-split-wall][data-bravais-seam-axis="y"] .lattice-poster-copy strong {
+    font-size: 27px;
+}
+html[data-folia-mobile] [data-folia-split-wall][data-bravais-seam-axis="y"] .lattice-poster-copy small {
+    font-size: 18px;
+}
+html[data-folia-mobile] [data-folia-split-wall][data-bravais-seam-axis="y"] .lattice-poster[style*="url("]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    backdrop-filter: blur(18px) brightness(.74);
+    background-image: inherit;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+html[data-folia-mobile] [data-folia-split-wall][data-bravais-seam-axis="y"] #fp-author {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 6cqw;
+}
+html[data-folia-mobile] [data-folia-split-wall][data-bravais-seam-axis="y"] #fp-author svg {
+    width: 13cqw;
+    height: 13cqw;
+    margin: 0;
+}
+html[data-folia-mobile] [data-folia-split-wall][data-bravais-seam-axis="y"] #fp-author dl {
+    margin: 0;
+    font-size: min(5.8cqw, 23px);
+    gap: 2.2cqw 3cqw;
+}
+html[data-folia-mobile] [data-folia-split-wall][data-bravais-seam-axis="y"] #fp-author dt {
+    font-size: min(5.2cqw, 20px);
+}
+
+html[data-folia-mobile] [data-folia-split-wall][data-bravais-seam-axis="y"] .bravais-tile > .bravais-tile-face:not(.is-expanded) {
+    scale: 1;
+    transform: none;
+}
+html[data-folia-mobile] [data-folia-split-wall][data-bravais-seam-axis="y"] .bravais-tile > .bravais-tile-face.is-focused {
+    box-shadow: inset 0 0 0 3px color-mix(in srgb,currentColor 75%,transparent);
+}
+
+.folia-empty-frame {
+    position: absolute;
+    box-sizing: border-box;
+    border: 2px solid rgb(255 255 255 / 8%);
+    pointer-events: none;
+}
+
+/* Mobile frames span the viewport independently of the desktop block grid.
+   Use one continuous backing, including the gaps between empty frames. */
+html[data-folia-mobile] [data-folia-split-wall] .bravais-field:has(.folia-empty-frame) {
+    background: #0b0c0e;
+}
+html[data-folia-mobile] [data-folia-split-wall] .bravais-field:has(.folia-empty-frame) .bravais-block-plate {
+    display: none;
+}

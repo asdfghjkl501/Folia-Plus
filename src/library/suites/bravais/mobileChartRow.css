@@ -1,0 +1,171 @@
+/* The chart belongs to the existing horizontal seam and inherits its material. */
+#mobile-hot-chart {
+    --mh-ink:#f7f7fa;
+    --mh-muted:#aaaab4;
+    --mh-edge:rgba(255,255,255,.105);
+    color:inherit;
+    font:14px/1.35 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-tap-highlight-color:transparent;
+}
+#mobile-hot-chart * {box-sizing:border-box}
+#mobile-hot-chart button {
+    cursor:pointer; background:transparent; color:inherit; border:0; font:inherit;
+    display:flex; align-items:center; justify-content:center; padding:0;
+    touch-action:manipulation;
+}
+#mobile-hot-chart button:disabled {opacity:.35;cursor:default}
+#mobile-hot-chart button:not(:disabled):active {background:#ffffff13}
+#mobile-hot-chart button:focus-visible {outline:2px solid #d6c8ff;outline-offset:-3px}
+#mobile-hot-chart svg {flex:none; stroke-width:1.8}
+
+#mobile-hot-chart.mh-sheet {
+    display:grid;grid-template-rows:50px minmax(0,1fr) 46px;
+    width:100%;height:100%;overflow:hidden;
+    --mh-art:32px; --mh-font:14px;
+    --mh-muted:color-mix(in srgb,currentColor 67%,transparent);
+    --mh-edge:color-mix(in srgb,currentColor 12%,transparent);
+}
+#mobile-hot-chart button.mh-title {font-size:19px;font-weight:750;white-space:nowrap;padding:0 4px}
+.mh-sheet header,.mh-sheet footer {display:flex; align-items:center; padding:0 6px}
+.mh-sheet header {border-bottom:1px solid var(--mh-edge)}
+
+.mh-count {flex:1; font-size:12px;color:var(--mh-muted); margin-left:8px;overflow:hidden;white-space:nowrap}
+.mh-sheet header button,.mh-sheet footer button {min-width:44px; min-height:44px; border-radius:10px}
+#mobile-hot-chart header .folia-mobile-light { flex: none; width: auto; }
+.mh-sheet header svg,.mh-sheet footer svg {width:19px;height:19px}
+.mh-sheet ol {
+    list-style:none; padding:0 12px; margin:0; overflow:auto; scrollbar-width:none; touch-action:pan-y;
+    overscroll-behavior:contain; display:grid;grid-auto-rows:minmax(39px,1fr);align-content:start;
+}
+.mh-sheet li {min-width:0; display:flex}
+.mh-sheet li+li {border-top:1px solid #ffffff0c}
+#mobile-hot-chart .mh-song {width:100%;min-width:0;min-height:38px;gap:10px;text-align:left;justify-content:flex-start}
+.mh-song .mh-rank,.mh-time {color:var(--mh-muted); font-variant-numeric:tabular-nums; font-size:12px}
+.mh-rank {width:22px;text-align:center;flex:none}
+.mh-rank svg {margin:auto}
+.mh-song .mh-rank[data-top=true] {color:#f6b393;font-weight:700}
+.mh-art {display:grid;place-items:center;position:relative;width:var(--mh-art);height:var(--mh-art);background:#ffffff0e;border-radius:6px;overflow:hidden;flex:none}
+.mh-art svg {color:#ffffff60}
+.mh-art img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mh-copy {min-width:0;flex:1}
+.mh-copy b,.mh-copy small {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mh-copy b {font-size:var(--mh-font);font-weight:580}
+.mh-copy small {font-size:calc(var(--mh-font) - 2px);color:var(--mh-muted);margin-top:1px}
+.mh-song[aria-current=true] :is(.mh-rank,b) {color:#b9abff}
+.mh-sheet footer {justify-content:space-between;padding:0 14px;border-top:1px solid var(--mh-edge)}
+.mh-sheet footer button {gap:4px;font-size:13px}
+.mh-sheet footer span {color:var(--mh-muted);font-size:13px;font-variant-numeric:tabular-nums}
+.mh-sheet footer b {color:inherit}
+.mh-state {display:grid;place-content:center;text-align:center;gap:12px;color:var(--mh-muted)}
+
+.mh-sheet ol {background:color-mix(in srgb,var(--bravais-seam-paper,#19191c) 72%,transparent)}
+.mh-sheet li {min-height:0}
+@media(max-width:360px){
+    #mobile-hot-chart header {padding-inline:1px}
+    #mobile-hot-chart header button {min-width:38px}
+    #mobile-hot-chart button.mh-title {font-size:17px}
+    #mobile-hot-chart .mh-count {margin-left:3px;font-size:11px}
+}
+@media(max-height:650px){
+    #mobile-hot-chart.mh-sheet {grid-template-rows:44px minmax(0,1fr) 42px;--mh-art:28px;--mh-font:13px}
+    #mobile-hot-chart[data-size="normal"] ol {grid-auto-rows:minmax(33px,1fr)}
+    #mobile-hot-chart[data-size="normal"] .mh-song {min-height:32px}
+    #mobile-hot-chart[data-size="normal"] .mh-copy small {font-size:10px; margin:0}
+}
+#mobile-hot-chart header {min-width:0}
+#mobile-hot-chart button.mh-title {min-width:0;max-width:calc(100% - 224px);justify-content:flex-start}
+.mh-title span {overflow:hidden;text-overflow:ellipsis}
+.mh-sheet header button:not(.mh-title) {flex:none}
+.mh-count {flex:1 0 42px}
+.mh-directory {padding:8px 14px;overflow:auto;touch-action:pan-y}
+.mh-directory .folia-list-rows {max-height:none}
+#mobile-hot-chart .mh-directory .folia-list-name {display:block;text-align:left;padding-inline:8px}
+#mobile-hot-chart .mh-directory .folia-list-icon {padding-inline:10px;gap:8px}
+#mobile-hot-chart .mh-directory .folia-list-menu button {padding-inline:12px}
+#mobile-hot-chart .mh-directory .folia-danger {color:#f05252}
+.mh-directory + footer {justify-content:center}
+@media(max-width:360px){
+    #mobile-hot-chart button.mh-title {max-width:calc(100% - 196px)}
+}
+
+/* The mobile chart rail now passes behind the centre strip. Keep the list opaque. */
+html[data-folia-mobile] .bravais-root:has(> [data-song-wall="chart"]) .bravais-seam {
+    background: #141518;
+}
+html[data-folia-mobile] .mh-collapsed {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+html[data-folia-mobile] .mh-collapsed .bravais-seam-row { height: 100%; }
+html[data-folia-mobile] .mh-collapsed .bravais-seam-vtitle { min-height: 42px; }
+html[data-folia-mobile] .song-rail[data-song-wall="chart"] {
+    padding: 0;
+}
+.song-rail[data-song-wall="chart"] :is(.chart-lead, .chart-tail) {
+    box-sizing: border-box;
+    min-height: calc(50dvh - 26px);
+    padding-inline: 4px;
+}
+.song-rail .chart-lead {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-top: calc(64px + env(safe-area-inset-top));
+}
+/* Even an empty or newly created list can slide its panel fully above the viewport. */
+.song-rail[data-song-wall="chart"] .chart-tail {
+    min-height: calc(100dvh + 4px);
+    padding-block: 4px calc(124px + env(safe-area-inset-bottom));
+}
+html[data-folia-mobile] .song-rail[data-song-wall="chart"] .song-grid {
+    width: 100%;
+    max-width: min(100%, max(280px, calc(60dvh - 101px)));
+}
+.song-rail[data-song-wall="chart"] > .bravais-seam-track {
+    position: relative;
+    inset: auto;
+    transform: none !important;
+}
+.song-rail[data-song-wall="chart"] > .bravais-seam-track > .bravais-seam {
+    position: relative;
+    inset: auto;
+}
+.song-rail[data-song-wall="chart"] .mh-sheet ol { overscroll-behavior-y: auto; }
+
+/* The same centre strip stays mounted for playlists and their directories. */
+html[data-folia-mobile] .bravais-seam:has(:is(.mh-sheet, .mh-collapsed)) {
+    background: #141518;
+}
+html[data-folia-mobile] .mh-collapsed [data-bravais-seam-action="hide"] { display: none; }
+html[data-folia-mobile] .mh-collapsed .bravais-seam-icon { min-width: 40px; min-height: 42px; }
+html[data-folia-mobile] #mobile-hot-chart[data-directory] button.mh-title { max-width: calc(100% - 166px); }
+html[data-folia-mobile] #mobile-hot-chart .mh-directory {
+    background: #101113;
+    min-height: 0;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+html[data-folia-mobile] #mobile-hot-chart .mh-directory .folia-list-name { touch-action: pan-y; }
+html[data-folia-mobile] #mobile-hot-chart .mh-directory .folia-list-rows { overflow: visible; }
+html[data-folia-mobile] #mobile-hot-chart .mh-directory .folia-list-row {
+    min-height: 48px;
+    padding-left: 0;
+    border-bottom: 1px solid #ffffff0c;
+}
+html[data-folia-mobile] #mobile-hot-chart .mh-directory .folia-list { font-size: var(--mh-font); }
+html[data-folia-mobile] #mobile-hot-chart .mh-directory .folia-list:has(.mh-state) {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+html[data-folia-mobile] #mobile-hot-chart .mh-directory .mh-state {
+    flex: 1;
+    min-height: 0;
+    padding-bottom: 12px;
+}
+@media (max-width: 360px) {
+    html[data-folia-mobile] #mobile-hot-chart .mh-count { flex-basis: 34px; }
+    html[data-folia-mobile] #mobile-hot-chart header button:not(.mh-title) { min-width: 37px; }
+}

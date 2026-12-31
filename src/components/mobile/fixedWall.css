@@ -1,0 +1,69 @@
+/* Fit the existing poster wall to one phone viewport. Only collections scroll. */
+html[data-folia-mobile] :is(.scratchpad-root,.scratchpad-edge,.scratchpad-drawer,
+    [data-ponder="scratchpad"],[data-bravais-action="collect"],[data-scratchpad-action]) {display:none!important}
+html[data-folia-mobile]:has(.fm) [data-folia-split-wall] {visibility:hidden!important;pointer-events:none!important}
+.fm {--bg:#09090b; --mint:#ececf0; background:var(--bg); padding-bottom:env(safe-area-inset-bottom); overflow:hidden}
+.fm .fm-foot:empty {display:none}
+.fm .fm-foot {padding:0 8px 7px; background:#101013}
+.fm .fm-mini {margin-top:6px; background:#232326; border-radius:9px}
+.fm .fm-wall {
+    flex:1; min-height:0; display:grid; overflow:hidden; padding:3px; gap:3px;
+    grid-template-rows:minmax(0,1.53fr) 52px minmax(0,1fr) clamp(60px,9dvh,86px);
+    touch-action:none; overscroll-behavior:none; user-select:none; -webkit-user-select:none;
+}
+.fm .fm-wall * {touch-action:none; -webkit-user-drag:none}
+.fm .fm-charts,.fm .fm-personal {display:grid; gap:3px; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr))}
+.fm .fm-wall .lattice-poster {
+    width:100%; height:100%; position:relative; inset:auto; overflow:hidden;
+    isolation:isolate; border-radius:3px; padding:0; border:1px solid #ffffff0c;
+    text-align:left; color:#fff; box-shadow:none; background-size:cover;
+}
+.fm .fm-wall .lattice-poster:active {transform:none;filter:brightness(1.3)}
+.fm .fm-wall .lattice-poster > img {width:100%;height:100%;position:absolute;inset:0}
+.fm .fm-wall .lattice-poster-shade {
+    position:absolute; inset:0; background:linear-gradient(170deg,transparent 18%,#07071124 52%,#050509ce 100%); pointer-events:none
+}
+.fm .fm-wall .lattice-poster-copy {
+    position:absolute; bottom:clamp(9px,1.9dvh,22px); left:clamp(10px,3.6vw,24px);
+    right:10px; z-index:1; display:block; text-align:left; line-height:1.22; white-space:nowrap; text-shadow:0 1px 5px #0007;
+}
+.fm .fm-wall .lattice-poster-copy strong {display:block; font-size:clamp(16px,4.85vw,24px); line-height:1.32; font-weight:700;letter-spacing:-.025em;overflow:hidden;text-overflow:ellipsis}
+.fm .fm-wall .lattice-poster-copy small {display:block; font-size:clamp(11px,3.1vw,14px); line-height:1.4; margin-top:4px; color:#ffffffb8;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fm .fm-wall .lattice-poster-badge {position:absolute;inset:12px auto auto 12px;z-index:1;display:block; background:#08080b5c;border-radius:3px;padding:3px 6px;color:#ffffffca;font-size:10px;line-height:1.25}
+.fm .fm-wall .fm-card:nth-child(1) {background-image:linear-gradient(145deg,#694690,#44316d 56%,#291738)}
+.fm .fm-wall .fm-card:nth-child(2) {background-image:linear-gradient(145deg,#474b92,#373474 53%,#251e46)}
+.fm .fm-wall .fm-card:nth-child(3) {background-image:linear-gradient(145deg,#833c75,#633160 55%,#401b36)}
+.fm .fm-wall .fm-card:nth-child(4) {background-image:linear-gradient(145deg,#4b3b85,#362760 58%,#291a3d)}
+.fm .fm-wall .fm-like {grid-row:span 2; background-image:linear-gradient(140deg,#375f5c,#1b5b55 58%,#163e3b)}
+.fm .fm-wall .fm-mine {background-image:linear-gradient(145deg,#694073,#46295e)}
+.fm .fm-wall .fm-new {background-image:linear-gradient(145deg,#34324e,#232334)}
+.fm .fm-personal .lattice-poster-copy strong {font-size:clamp(14px,4.1vw,21px)}
+.fm .fm-seam {display:flex;align-items:center;padding:0 6px;gap:0;background:linear-gradient(120deg,#1e1d20,#262629 52%,#19191d);border-block:1px solid #ffffff14}
+.fm .fm-seam button {min-width:44px; color:#efedf2}
+.fm .fm-seam svg {width:18px;height:18px}
+.fm .fm-seam .fm-source {font-size:13px;font-weight:650;position:relative;isolation:isolate;color:#b6b5b8;padding-inline:9px}
+.fm .fm-seam [aria-current=true] {color:white}
+.fm .fm-seam [aria-current=true]::before {content:"";position:absolute;inset:8px 0;border-radius:20px;background:#ffffff1a;z-index:-1}
+.fm .fm-gap {flex:1}
+.fm .fm-credit {display:flex;align-items:center;justify-content:space-around;gap:6px;background:#101013; color:#ababaf; font-size:11px;pointer-events:none}
+.fm .fm-credit b {font-size:14px; color:#dddde0}
+.fm .fm-credit strong {display:block; font-size:12px; color:#e3e2e6; margin-top:3px;font-weight:560}
+.fm .fm-page {overscroll-behavior-y:contain}
+@media (max-height:650px) {
+    .fm .fm-wall {grid-template-rows:minmax(0,1.4fr) 46px minmax(0,1fr) 54px}
+    .fm .fm-wall .lattice-poster-copy {bottom:8px;left:10px}
+    .fm .fm-wall .lattice-poster-badge {inset:7px auto auto 8px}
+    .fm .fm-wall .lattice-poster-copy small {margin-top:1px}
+}
+@media (orientation:landscape) and (max-height:540px) {
+    .fm .fm-wall {grid-template-rows:minmax(0,1fr) 44px minmax(0,.78fr) 44px}
+    .fm .fm-charts {grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}
+    .fm .fm-personal {grid-template-columns:repeat(3,1fr);grid-template-rows:1fr}
+    .fm .fm-wall .fm-like {grid-row:auto}
+    .fm .fm-wall .lattice-poster-badge {display:none}
+    .fm .fm-credit strong {display:inline; margin-left:8px}
+    .fm .fm-wall .lattice-poster-copy strong {font-size:15px}
+}
+/* Keep native dialogs above the phone surface. */
+html[data-folia-mobile] body:has([role="dialog"]:not(.fm-full)) #touch-root .fm {z-index:10;pointer-events:none}
+

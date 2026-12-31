@@ -1,0 +1,86 @@
+@import './phoneExpanded.css';
+@import './phoneViewport.css';
+/* Touch spacing for the regular Folia layout in the mobile window. */
+html[data-folia-mobile] .folia-mobile-create-playlist {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: color-mix(in srgb, currentColor 9%, transparent);
+}
+
+html[data-folia-mobile] .folia-mobile-create-playlist svg {
+    width: 17px;
+    height: 17px;
+}
+
+html[data-folia-mobile] .bravais-seam .folia-mobile-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 10px;
+}
+html[data-folia-mobile] .bravais-seam .folia-mobile-light svg { width: 19px; height: 19px; }
+html[data-folia-mobile] .bravais-seam .folia-mobile-light[aria-pressed="true"] svg {
+    color: #ffdc91;
+    fill: #ffdc9133;
+}
+
+@media (max-width: 640px) {
+
+    html[data-folia-mobile] .folia-list-row {
+        min-height: 43px;
+        padding-left: 4px;
+    }
+
+    html[data-folia-mobile] .folia-list .folia-list-icon,
+    html[data-folia-mobile] .folia-list .folia-list-name,
+    html[data-folia-mobile] .folia-list-menu button {
+        min-height: 40px;
+    }
+
+}
+
+/* Keep the credit in the visible lower part of the square on short phones. */
+@media (orientation: portrait) and (max-height: 710px) {
+    html[data-folia-mobile] #fp-author { justify-content: flex-end; }
+    html[data-folia-mobile] #fp-author dl { margin-bottom: 5cqw; }
+}
+@media (orientation: portrait) and (max-height: 650px) {
+    html[data-folia-mobile] #fp-author { flex-direction: row; align-items: flex-end; justify-content: center; }
+    html[data-folia-mobile] #fp-author svg { width: 12cqw; height: 12cqw; margin: 0 3cqw 8cqw 0; }
+    html[data-folia-mobile] #fp-author dl { gap: 2cqw 3cqw; }
+}
+
+html[data-folia-mobile] .scratchpad-edge { display: none !important; }
+
+/* Share compression evenly across the four inner actions of the mobile poster. */
+@media (max-width: 640px) {
+    html[data-folia-mobile] .lattice-chrome.is-revealed .lattice-chrome-transport:has([data-action="prev"]):has([data-action="next"]):not(:has([data-action="dislike"])) {
+        & .lattice-chrome-details,
+        & .lattice-chrome-actions {
+            display: contents;
+        }
+
+        & button[data-action] {
+            flex: 1 1 0;
+            min-width: 0;
+            max-width: 86px;
+        }
+
+        & .lattice-chrome-details:first-child .lattice-chrome-actions > button:first-child:not([data-action="prev"]) {
+            flex: 0 0 86px;
+        }
+
+        & .lattice-chrome-time {
+            flex: none;
+        }
+    }
+}

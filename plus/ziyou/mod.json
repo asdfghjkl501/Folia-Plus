@@ -1,0 +1,5 @@
+{
+ "folium":2, "id":"ziyou", "name":"自由音乐公开曲库", "version":"1.1.2",
+ "author":"自由音乐 · Folia Plus", "description":"从公开曲库获取免费候选歌曲、榜单、歌词和标准音质音频。", "client":"client.mjs", "main":"index.cjs",
+ "sources":[{"id":"ziyou","name":{"zh-CN":"自由音乐","en":"Ziyou"},"requires":["search@1","songs@1","catalog@1","playback.audio@1","lyrics@1"]}]
+}

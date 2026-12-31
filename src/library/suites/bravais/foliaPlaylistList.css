@@ -1,0 +1,77 @@
+/* Folia 首页歌单列表。长列表内部滚动，留出末尾的新建入口。 */
+.folia-list {
+    min-width: 0;
+    font-size: 13px;
+    color: var(--bravais-seam-ink-soft, inherit);
+    writing-mode: horizontal-tb;
+}
+.folia-list-head, .folia-list-row, .folia-list-menu {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 2px;
+}
+.folia-list-head > .bravais-wide-row { flex: 1; }
+.folia-list-head > .bravais-wide-row svg:last-child { width: 12px; opacity: .65; }
+.folia-list-rows {
+    max-height: clamp(112px, 32vh, 340px);
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, currentColor 25%, transparent) transparent;
+}
+.folia-list-row {
+    height: 32px;
+    padding-left: 25px;
+    border-radius: 7px;
+}
+.folia-list-row:hover, .folia-list-row:focus-within {
+    color: var(--text-primary, inherit);
+    background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.folia-list .folia-list-icon, .folia-list .folia-list-name, .folia-list-menu button {
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    padding: 0 8px;
+    height: 29px;
+    border-radius: 6px;
+}
+.folia-list .folia-list-icon {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    opacity: .8;
+}
+.folia-list .folia-list-name, .folia-list-row input {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-align: left;
+    text-overflow: ellipsis;
+    touch-action: none;
+    user-select: none;
+}
+.folia-list-row input {
+    padding: 4px 7px;
+    color: inherit;
+    background: transparent;
+    outline: 1px solid currentColor;
+    margin: 2px;
+    border-radius: 4px;
+    user-select: text;
+}
+.folia-list .folia-list-icon:hover, .folia-list-menu button:hover {
+    background: color-mix(in srgb, currentColor 11%, transparent);
+    opacity: 1;
+}
+.folia-list .folia-remove:hover, .folia-list .folia-danger { color: #f05252; }
+.folia-list-row[data-drop=before] { box-shadow: inset 0 2px currentColor; }
+.folia-list-row[data-drop=after] { box-shadow: inset 0 -2px currentColor; }
+.folia-list-menu { flex: 1; justify-content: space-around; }

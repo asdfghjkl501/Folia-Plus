@@ -1,0 +1,148 @@
+/* The existing wall-tools button has its centre 28px from the right and bottom.
+   Lay the other six centres on that same line, with the first at 28px. */
+.phone-expanded {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 0 4px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+}
+.phone-track {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 2.8vw, 14px);
+    padding-inline: clamp(12px, 4vw, 20px);
+    user-select: none;
+}
+.phone-track :is(strong, .phone-artist) {
+    min-width: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.phone-track strong {
+    flex: 1;
+    font-size: clamp(14px, 4vw, 17px);
+    font-weight: 650;
+}
+.phone-artist {
+    max-width: 36%;
+    font-size: clamp(12px, 3.2vw, 14px);
+    opacity: .72;
+}
+.phone-progress {
+    min-height: 34px;
+    min-width: 0;
+    padding-inline: clamp(12px, 4vw, 20px);
+    display: flex;
+    align-items: center;
+}
+.phone-transport {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+    padding-inline: clamp(5px, (378px - 100%) / 12, 10px);
+}
+.phone-transport > * {
+    width: 44px;
+    max-width: calc(100% / 7);
+    flex: none;
+    aspect-ratio: 1;
+    height: auto;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    touch-action: manipulation;
+}
+.phone-transport button[data-ponder-slot][aria-disabled="false"]:not(:hover) { opacity: .83; }
+.phone-transport button[data-ponder-slot] svg { width: 19px; height: 19px; }
+.phone-transport button:not([data-ponder-slot]) {
+    background: #f8f8fa !important;
+    color: #101114 !important;
+}
+.phone-transport:not(:has(> span)) { padding-inline: 12px; }
+.phone-transport:not(:has(> span)) > * { max-width: calc(100% / 6); }
+
+/* Keep the dock's bottom edge stationary. The browser samples these transitions
+   on its own display timeline, including when a transition reverses. */
+html[data-folia-mobile] .compact-capsule[data-compact-phase] {
+    animation: none;
+    clip-path: inset(calc(100% - 58px) 0 0 round 28px);
+    transition: clip-path 280ms cubic-bezier(.38, 0, .22, 1), background-color 300ms ease;
+}
+html[data-folia-mobile] .compact-capsule[data-compact-phase="open"],
+html[data-folia-mobile] .compact-capsule[data-compact-phase="none"]:has(.phone-expanded) {
+    clip-path: inset(0 0 0 round 28px);
+    transition: clip-path 325ms cubic-bezier(.2, .8, .22, 1), background-color 300ms ease;
+}
+html[data-folia-mobile] .compact-capsule[data-compact-phase] .phone-expanded > * {
+    animation: none;
+    transition: opacity 185ms ease-out, transform 260ms cubic-bezier(.2, .8, .22, 1);
+}
+html[data-folia-mobile] .compact-capsule[data-compact-phase="close"] .phone-expanded > * {
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity 200ms ease-in, transform 240ms ease;
+}
+html[data-folia-mobile] .compact-capsule[data-compact-phase="close"] .phone-transport {
+    transform: none;
+    transition: opacity 125ms ease-in 145ms;
+}
+@starting-style {
+    html[data-folia-mobile] .compact-capsule[data-compact-phase="open"] .phone-expanded > .compact-reveal {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html[data-folia-mobile] .compact-capsule[data-compact-phase],
+    html[data-folia-mobile] .compact-capsule[data-compact-phase] :is(.compact-swap, .compact-reveal) {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+html[data-folia-mobile][data-reduce-motion~="uiMicroMotion"] .compact-capsule[data-compact-phase],
+html[data-folia-mobile][data-reduce-motion~="uiMicroMotion"] .compact-capsule[data-compact-phase] .phone-expanded > * {
+    transition: none;
+}
+
+/* A manually rotated wall takes precedence over the physical viewport. */
+html[data-folia-mobile][data-wall-direction="landscape"] :is(
+    button[data-ponder-slot="queue"], button[data-ponder-slot="lyrics-timeline"],
+    .lattice-chrome button[data-action="queue"], .lattice-chrome button[data-action="lyrics-timeline"]
+) { display: none !important; }
+@media (orientation: landscape) {
+    html[data-folia-mobile]:not([data-wall-direction]) :is(
+        button[data-ponder-slot="queue"], button[data-ponder-slot="lyrics-timeline"],
+        .lattice-chrome button[data-action="queue"], .lattice-chrome button[data-action="lyrics-timeline"]
+    ) { display: none !important; }
+}
+
+/* The player's explicit tap state takes priority while the hover animation settles. */
+html[data-folia-mobile] .compact-capsule[data-compact-phase]:has(.phone-expanded[data-phone-open="true"]) {
+    clip-path: inset(0 0 0 round 28px);
+}
+html[data-folia-mobile] .compact-capsule[data-compact-phase="close"] .phone-expanded[data-phone-open="true"] > * {
+    opacity: 1;
+    transform: none;
+}
+html[data-folia-mobile][data-wall-direction="landscape"] .phone-transport > * {
+    max-width: 20%;
+}
+@media (orientation: landscape) {
+    html[data-folia-mobile]:not([data-wall-direction]) .phone-transport > * { max-width: 20%; }
+}
+
+/* Give the title its own touch target above the invisible seek input. */
+html[data-folia-mobile][data-wall-direction="landscape"] .compact-capsule [data-compact-left="info"] .items-baseline,
+html[data-folia-mobile][data-wall-direction="landscape"] .phone-track strong {
+    position: relative;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+html[data-folia-mobile][data-wall-direction="landscape"] .compact-capsule [data-compact-left="info"] input[type="range"] {
+    top: -3px;
+    height: calc(100% + 14px);
+}
